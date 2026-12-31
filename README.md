@@ -2,9 +2,10 @@
 
 <img src="https://raw.githubusercontent.com/datneuro/hierscope/main/docs/images/banner.svg" alt="hierscope: analysis of nested microscopy data and prediction of type I error rates" width="100%">
 
-<a href="https://pypi.org/project/hierscope/"><img src="https://img.shields.io/pypi/v/hierscope?style=flat-square&label=PyPI&color=0072B2" alt="PyPI version"></a>
+<a href="https://pypi.org/project/hierscope/"><img src="https://img.shields.io/pypi/v/hierscope?style=flat-square&label=PyPI&color=0072B2&cacheSeconds=3600" alt="PyPI version"></a>
 <img src="https://img.shields.io/badge/Python-3.10%E2%80%933.13-56B4E9?style=flat-square&logo=python&logoColor=white" alt="Python 3.10 to 3.13">
 <a href="https://github.com/datneuro/hierscope/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0--or--later-1F2A44?style=flat-square" alt="License: GPL-3.0-or-later"></a>
+<a href="https://doi.org/10.5281/zenodo.25833849"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25833849-0072B2?style=flat-square" alt="DOI: 10.5281/zenodo.25833849"></a>
 <br>
 <a href="https://github.com/datneuro/hierscope/actions/workflows/windows.yml"><img src="https://img.shields.io/github/actions/workflow/status/datneuro/hierscope/windows.yml?branch=main&style=flat-square&label=Windows&logo=data:image%2Fsvg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yIDJoOS41djkuNUgyek0xMi41IDJIMjJ2OS41aC05LjV6TTIgMTIuNWg5LjVWMjJIMnpNMTIuNSAxMi41SDIyVjIyaC05LjV6Ii8%2BPC9zdmc%2B&logoColor=white" alt="Tests on Windows"></a>
 <a href="https://github.com/datneuro/hierscope/actions/workflows/macos.yml"><img src="https://img.shields.io/github/actions/workflow/status/datneuro/hierscope/macos.yml?branch=main&style=flat-square&label=macOS&logo=apple&logoColor=white" alt="Tests on macOS"></a>
@@ -150,8 +151,13 @@ Step-by-step guides are on the website: **[hierscope.nguyenhuudat.com](https://h
 
 ## 📖 Citation
 
-Please cite this repository with the **Cite this repository** button on GitHub or
-[`CITATION.cff`](https://github.com/datneuro/hierscope/blob/main/CITATION.cff). The article is in preparation:
+Please cite the software with the **Cite this repository** button on GitHub or
+[`CITATION.cff`](https://github.com/datneuro/hierscope/blob/main/CITATION.cff), and add the DOI of the version you used:
+
+- version 0.1.9: [10.5281/zenodo.25833850](https://doi.org/10.5281/zenodo.25833850)
+- all versions: [10.5281/zenodo.25833849](https://doi.org/10.5281/zenodo.25833849)
+
+The article is in preparation:
 
 > *hierscope: Analysis of nested microscopy data and prediction of type I error rates*
 
