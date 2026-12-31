@@ -246,7 +246,7 @@ Step 7 is optional; its results are written when the project is run.
 | Null | Meaning |
 |---|---|
 | *weighted* (recommended) | null points follow a reference *Channel* that shares the density of events and targets (e.g. the nuclear stain) |
-| *displacement* | reports D(R), with R given in *R (µm)* or, when R is 0, one eighth of the density scale of *Channel*. Exploratory: it missed both calibration criteria in Simulation G of the paper, and its rows are marked *exploratory* in `spatial.csv` |
+| *displacement* | reports D(R), with R given in *R (µm)* or, when R is 0, one eighth of the density scale of *Channel*. In Simulation G, the rejection rate reached 14.5% when 15% of the mask was empty. These rows are marked *exploratory* in `spatial.csv` |
 | *uniform* | assumes a homogeneous density |
 
 Without a reference channel there is no default: choose *displacement* or *uniform* yourself. *Null sets* is the number
