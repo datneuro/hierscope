@@ -24,10 +24,10 @@ jobs:
           use-public-rspm: true
       - name: brms and CmdStan
         run: |
-          Rscript -e 'install.packages(c("jsonlite", "brms", "posterior"))'
-          Rscript -e 'install.packages("cmdstanr", repos = c("https://stan-dev.r-universe.dev", getOption("repos")))'
-          Rscript -e 'cmdstanr::install_cmdstan(cores = 2)'
-        shell: bash
+          install.packages(c("jsonlite", "brms", "posterior"))
+          install.packages("cmdstanr", repos = c("https://stan-dev.r-universe.dev", getOption("repos")))
+          cmdstanr::install_cmdstan(cores = 2)
+        shell: Rscript {0}   # a script file: quotes in "Rscript -e" are not safe on Windows
       - run: python -m pip install -e ".[dev,plot]"
       - shell: bash
         run: |
