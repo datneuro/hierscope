@@ -17,7 +17,7 @@ RS = os.environ.get("HIERSCOPE_RSCRIPT_BAYES") or find_rscript()
 def _has_brms() -> bool:
     if not RS or not os.path.exists(RS):
         return False
-    r = subprocess.run([RS, "-e", "cat(requireNamespace('brms', quietly=TRUE))"], capture_output=True, text=True)
+    r = subprocess.run([RS, "-e", "cat(requireNamespace('brms', quietly=TRUE))"], capture_output=True, text=True, encoding="utf-8")
     return r.stdout.strip().endswith("TRUE")
 
 

@@ -53,7 +53,7 @@ def test_browser_app_gives_the_same_text():
              for k in ("continuous", "positive_skewed", "count", "binary", "proportion") for e in (False, True)]
     code = ("require(process.argv[1]); const c = JSON.parse(require('fs').readFileSync(0, 'utf8'));"
             "console.log(JSON.stringify(c.map(x => globalThis.FPR.measuredAccuracy(...x))));")
-    out = subprocess.run([node, "-e", code, str(js)], input=json.dumps(cases), capture_output=True, text=True, check=True)
+    out = subprocess.run([node, "-e", code, str(js)], input=json.dumps(cases), capture_output=True, text=True, encoding="utf-8", check=True)
     assert json.loads(out.stdout) == [measured_accuracy(*c) for c in cases]
 
 

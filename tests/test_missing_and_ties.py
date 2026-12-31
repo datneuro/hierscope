@@ -31,7 +31,7 @@ def web_p(tables):
         pytest.skip("node not found")
     code = ("require('./webapp/fpr.js'); const T = JSON.parse(require('fs').readFileSync(0, 'utf8'));"
             "console.log(JSON.stringify(T.map(t => globalThis.FPR.analyse(t, false).perm.p)))")
-    return json.loads(subprocess.check_output([node, "-e", code], cwd=ROOT, text=True,
+    return json.loads(subprocess.check_output([node, "-e", code], cwd=ROOT, text=True, encoding="utf-8",
                                               input=json.dumps([t.to_dict("records") for t in tables])))
 
 
@@ -271,22 +271,23 @@ def test_browser_application_and_its_exported_code_leave_out_the_same_rows(tmp_p
     cases += [(CLEAN + "".join(EXTRA.values()), s) for s in ("id", "log", "log1p")]
     cases += [(CLEAN + "m1,A,a,0\n", "log"), ((CLEAN + EXTRA["blank ID"]).replace(",", ";"), "auto"),
               (CLEAN.replace("m1,A", '" m1 ","A "') + EXTRA["NA"], "auto")]
-    out = json.loads(subprocess.check_output(["node", "-e", PAGE], cwd=ROOT, input=json.dumps(cases), text=True))
+    out = json.loads(subprocess.check_output(["node", "-e", PAGE], cwd=ROOT, input=json.dumps(cases), text=True, encoding="utf-8"))
     shown = [re.search(r'<p class="big">p = ([^<]+)', page).group(1) for page, _, _ in out]
     assert len(set(shown[:9])) == 1 and set(shown[-3:]) == {shown[0]}  # the log scale each time
     for (page, _, _), extra in zip(out[1:9], EXTRA):
         assert "1 rows without a usable value were left out" in page, extra
     rscript = shutil.which("Rscript")
     for (csv, _), p, (_, r, py) in zip(cases, shown, out):
-        (tmp_path / "t.csv").write_text(csv)
+        (tmp_path / "t.csv").write_text(csv, encoding="utf-8")
         text = subprocess.run([sys.executable, "-c", py.split("print(audit(")[0] + "print(unit_level_test(df, d, "
                                + re.search(r"unit_level_test\(df, d, (.+?)\)", py).group(1) + ')["p"])'],
-                              cwd=tmp_path, capture_output=True, text=True, check=True, env=ENV).stdout
+                              cwd=tmp_path, capture_output=True, text=True, encoding="utf-8", check=True, env=ENV).stdout
         assert float(text) == pytest.approx(float(p), abs=6e-4 if float(p) >= 0.1 else 6e-5)
         if rscript:
             unit = r.split("# 2. mixed model")[0].replace("library(lmerTest)\n", "")
-            text = subprocess.run([rscript, "--vanilla", "-e", unit + 'cat("UNITS", nrow(ani))'], cwd=tmp_path,
-                                  capture_output=True, text=True, check=True).stdout
+            (tmp_path / "unit.R").write_text(unit + 'cat("UNITS", nrow(ani))\n', encoding="utf-8")
+            text = subprocess.run([rscript, "--vanilla", "unit.R"], cwd=tmp_path,
+                                  capture_output=True, text=True, encoding="utf-8", check=True).stdout
             assert "UNITS 8" in text
             assert float(re.search(r"p-value = ([.0-9]+)", text).group(1)) == pytest.approx(float(p), abs=6e-4)
 
@@ -295,13 +296,14 @@ def test_browser_application_and_its_exported_code_leave_out_the_same_rows(tmp_p
 def test_web_r_welch_contrast_and_interval(tmp_path):
     """Use the same B minus A contrast for the unit test and the regression coefficient."""
     [(page, r, _)] = json.loads(subprocess.check_output(
-        ["node", "-e", PAGE], cwd=ROOT, input=json.dumps([(CLEAN, "id")]), text=True))
+        ["node", "-e", PAGE], cwd=ROOT, input=json.dumps([(CLEAN, "id")]), text=True, encoding="utf-8"))
     assert "Difference B − A" in page
-    (tmp_path / "t.csv").write_text(CLEAN)
+    (tmp_path / "t.csv").write_text(CLEAN, encoding="utf-8")
     unit = r.split("# 2. mixed model")[0].replace("library(lmerTest)\n", "")
-    (tmp_path / "unit.R").write_text(unit)
-    cmd = 'z <- source("unit.R")$value; cat(sprintf("%.14g", c(z$statistic, z$conf.int, z$p.value)))'
-    got = subprocess.check_output(["Rscript", "--vanilla", "-e", cmd], cwd=tmp_path, text=True)
+    (tmp_path / "unit.R").write_text(unit, encoding="utf-8")
+    (tmp_path / "run.R").write_text('z <- source("unit.R", encoding = "UTF-8")$value\n'
+                                    'cat(sprintf("%.14g", c(z$statistic, z$conf.int, z$p.value)))\n', encoding="utf-8")
+    got = subprocess.check_output(["Rscript", "--vanilla", "run.R"], cwd=tmp_path, text=True, encoding="utf-8")
     d = Design(unit="mouse", group="group", subunit="image", reference="A")
     test = unit_level_test(pd.read_csv(tmp_path / "t.csv"), d, "area")
     assert test["estimate"] > 0
@@ -322,7 +324,7 @@ for (const bad of ["mouse,group,area\nm1,A,2\nm2,B,4\nm3,A,5", "bad header", ""]
     throw Error("A failed analysis left a previous result visible or exportable");
 }
 """
-    subprocess.run(["node", "-e", script], cwd=ROOT, input=CLEAN, text=True, check=True)
+    subprocess.run(["node", "-e", script], cwd=ROOT, input=CLEAN, text=True, encoding="utf-8", check=True)
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="Needs Node.js")
@@ -343,4 +345,4 @@ const check = (ok, what) => { if (!ok) { console.error(what); process.exit(1); }
   check(!app.hasResult() && /could not be read/.test(el("derr").textContent), "result kept after a file that cannot be read");
 })();
 """
-    subprocess.run(["node", "-e", script], cwd=ROOT, input=CLEAN, text=True, check=True)
+    subprocess.run(["node", "-e", script], cwd=ROOT, input=CLEAN, text=True, encoding="utf-8", check=True)

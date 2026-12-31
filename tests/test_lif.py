@@ -96,7 +96,7 @@ def test_manifest_scene_column_is_used(tmp_path):
            "preprocess": {"normalize": "percentile"},
            "tissue": {"channel": "nuc", "method": "triangle"},
            "masks": {"nuc": {"channel": "nuc", "method": "otsu"}}, "objects": {}, "coloc": [], "spatial": []}
-    (tmp_path / "config.yaml").write_text(yaml.safe_dump(cfg))
+    (tmp_path / "config.yaml").write_text(yaml.safe_dump(cfg), encoding="utf-8")
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         tables = run(tmp_path / "config.yaml")
