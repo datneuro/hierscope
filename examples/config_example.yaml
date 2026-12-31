@@ -1,0 +1,74 @@
+# hierscope image entry (A): example configuration modelled on the NETs-PD study.
+# Every experiment-specific choice lives here, not in the code.
+
+design:
+  unit: case_id          # experimental unit (donor)
+  group: condition       # HC vs PD
+  subunit: image_id      # field of view
+  reference: HC
+
+manifest: manifest.csv   # columns: image_id, path, [scene], condition, case_id, region, ...
+output: results
+seed: 0
+exclude_images: []       # e.g. fields acquired at a different zoom
+
+acquisition:             # one profile per microscope configuration
+  name: STELLARIS5_seq_frame_4ch
+  channels: [dna, cith3, mpo, asyn]
+  sequential_mode: auto  # none | frame | auto (z-continuity check); confirm with `hierscope verify-channels`
+  voxel_size_um: null    # null = read from file metadata
+  bit_depth: 12
+
+preprocess:
+  normalize: bitdepth    # keeps intensities comparable across images
+  background_sigma_um:   # Gaussian high-pass per channel (microns)
+    cith3: 20
+    mpo: 20
+    asyn: 3
+
+tissue:
+  channel: dna
+  method: triangle
+  smooth_um: 0
+  min_object_um3: 0
+  fill_holes: false
+
+masks:                   # one binary mask per name; rules below combine them
+  dna:   {channel: dna,   method: otsu, background_subtracted: false}
+  cith3: {channel: cith3, method: otsu, factor: 0.7}
+  mpo:   {channel: mpo,   method: otsu, factor: 0.7}
+  asyn:  {channel: asyn,  method: otsu}
+  # alternatives: {method: li}, {method: percentile, q: 99.5},
+  #               {method: fixed, value: 0.12}  (threshold calibrated on control images),
+  #               {method: cellpose, diameter_um: 15, cellpose_model: cpsam_v2}  (name the model: the default of
+  #               Cellpose changes between versions; the model used is written to fov.csv)
+
+objects:
+  net:
+    rule: "cith3 & mpo & dna"
+    tolerance_vox: 1               # dilate cith3/mpo by 1 voxel before AND
+    tolerance_masks: [cith3, mpo]
+    min_volume_um3: 5
+    closing_radius_um: 1.0
+    measure_channels: [cith3, mpo]
+  lewy:
+    rule: "asyn"
+    min_volume_um3: 20
+
+coloc:
+  - {a: cith3, b: mpo, n_perm: 200, block_um: [2.0, 3.0, 3.0]}   # add thresholded_denominator: true for Manders over above-threshold voxels
+
+spatial:
+  - events: net
+    targets: lewy
+    distance: centroid             # or surface (nearest target voxel)
+    n_sets: 199
+    # cross_k_radii_um: [2, 4, 6, 8, 10]   # adds cross_k_abc, the area between observed and null L(r)
+    null_weight_channel: dna       # reference channel of the same population: weighted null (diff = delta d)
+    # Without null_weight_channel the null must be chosen (there is no default):
+    # null: displacement           # two-radius displacement statistic D(R) (diff = D(R)); EXPLORATORY: it missed
+    #                              #   both calibration criteria in Simulation G (null_status column = exploratory). R is
+    #                              #   shift_radius_um, or one eighth of the density scale estimated from density_channel:
+    # shift_radius_um: 2.0
+    # density_channel: dna
+    # null: uniform                # only if the density is known to be homogeneous

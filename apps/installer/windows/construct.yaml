@@ -1,0 +1,49 @@
+# Stand-alone Windows installer (.exe): Python + napari + hierscope + napari-hierscope in one file.
+# Build with build_windows.ps1 (see README.md in the folder above). R is not included: mixed models in R stay optional.
+# The macOS installer is defined in ../construct.yaml; keep the package list and version the same in both.
+name: hierscope
+version: 0.1.9
+company: CTN Lab, International University, VNU-HCM
+channels:
+  - conda-forge
+specs:
+  # exact versions, the same in ../construct.yaml and windows/construct.yaml (see VERSIONS.md);
+  # change them together and rebuild both installers
+  - python 3.12.16
+  - napari 0.10.0
+  - pyside6 6.12.1
+  - numpy 2.5.5
+  - scipy 1.18.1
+  - pandas 3.1.2
+  - scikit-image 0.26.0
+  - tifffile 2026.11.26
+  - pyyaml 6.0.3
+  - pip
+  # OpenBLAS, as on macOS. With MKL (conda-forge's default on Windows) the first matrix product ends python.exe and
+  # hierscope.exe without a message when the environment is not activated (exception 0xC06D007F)
+  - libblas * *openblas
+installer_type: exe
+# one folder per version (as napari does), for the current user; no administrator rights needed
+default_prefix: "%LOCALAPPDATA%\\hierscope-0.1.9"
+default_prefix_all_users: "%ALLUSERSPROFILE%\\hierscope-0.1.9"
+# user names with a space (C:\Users\First Last) are common; the installed programs are called with quoted paths
+check_path_spaces: false
+initialize_conda: false
+initialize_by_default: false
+register_python: false
+register_python_default: false
+keep_pkgs: false
+license_file: ../../../LICENSE
+icon_image: ../../../docs/logo/symbol_512.png
+conclusion_text: |
+  Open "hierscope" from the Start menu or the desktop shortcut. Mixed models in R are optional and use an R installation if one is found.
+extra_files:
+  - wheels/hierscope-0.1.9-py3-none-any.whl: hierscope_wheels/hierscope-0.1.9-py3-none-any.whl
+  - wheels/napari_hierscope-0.1.9-py3-none-any.whl: hierscope_wheels/napari_hierscope-0.1.9-py3-none-any.whl
+  - wheels/hierscope.ico: hierscope_wheels/hierscope.ico
+  - launch_hierscope.pyw: hierscope_wheels/launch_hierscope.pyw
+  - shortcuts.ps1: hierscope_wheels/shortcuts.ps1
+  - ../collect_licenses.py: hierscope_wheels/collect_licenses.py
+post_install: post_install.bat
+post_install_desc: Install hierscope and add it to the Start menu and the desktop
+pre_uninstall: pre_uninstall.bat

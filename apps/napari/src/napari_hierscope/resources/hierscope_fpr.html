@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hierscope web app</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20width%3D%22100%22%20height%3D%22100%22%3E%3Ctitle%3Ehierscope%3C/title%3E%3Cpolygon%20points%3D%2214%2C78%2050%2C62%2086%2C78%2050%2C94%22%20fill%3D%22%230072B2%22%20fill-opacity%3D%220.30%22/%3E%3Cpolygon%20points%3D%2214%2C68%2050%2C52%2086%2C68%2050%2C84%22%20fill%3D%22%230072B2%22%20fill-opacity%3D%220.55%22/%3E%3Cpolygon%20points%3D%2214%2C58%2050%2C42%2086%2C58%2050%2C74%22%20fill%3D%22%23EAF4FB%22%20stroke%3D%22%230072B2%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2239%22%20cy%3D%2258%22%20r%3D%223.2%22%20fill%3D%22%23D55E00%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2251%22%20r%3D%223.2%22%20fill%3D%22%23D55E00%22/%3E%3Ccircle%20cx%3D%2261%22%20cy%3D%2259%22%20r%3D%223.2%22%20fill%3D%22%23D55E00%22/%3E%3Ccircle%20cx%3D%2251%22%20cy%3D%2265%22%20r%3D%223.2%22%20fill%3D%22%23D55E00%22/%3E%3Cpolygon%20points%3D%2219.04%2C54.16%2023.36%2C52.24%2023.36%2C49.24%2019.04%2C51.16%22%20fill%3D%22%2356B4E9%22%20fill-opacity%3D%220.75%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%220.6%22/%3E%3Cpolygon%20points%3D%2223.36%2C52.24%2027.68%2C50.32%2027.68%2C43.32%2023.36%2C45.24%22%20fill%3D%22%2356B4E9%22%20fill-opacity%3D%220.75%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%220.6%22/%3E%3Cpolygon%20points%3D%2227.68%2C50.32%2032.00%2C48.40%2032.00%2C37.40%2027.68%2C39.32%22%20fill%3D%22%2356B4E9%22%20fill-opacity%3D%220.75%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%220.6%22/%3E%3Cpolygon%20points%3D%2232.00%2C48.40%2036.32%2C46.48%2036.32%2C39.48%2032.00%2C41.40%22%20fill%3D%22%2356B4E9%22%20fill-opacity%3D%220.75%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%220.6%22/%3E%3Cpolygon%20points%3D%2236.32%2C46.48%2040.64%2C44.56%2040.64%2C41.56%2036.32%2C43.48%22%20fill%3D%22%2356B4E9%22%20fill-opacity%3D%220.75%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%220.6%22/%3E%3Cpolygon%20points%3D%2240.64%2C44.56%2044.96%2C42.64%2044.96%2C41.64%2040.64%2C43.56%22%20fill%3D%22%2356B4E9%22%20fill-opacity%3D%220.75%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%220.6%22/%3E%3Cpolygon%20points%3D%2219.04%2C54.16%2023.36%2C52.24%2023.36%2C51.24%2019.04%2C53.16%22%20fill%3D%22%23D55E00%22%20fill-opacity%3D%220.6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%220.6%22/%3E%3Cpolygon%20points%3D%2223.36%2C52.24%2027.68%2C50.32%2027.68%2C47.32%2023.36%2C49.24%22%20fill%3D%22%23D55E00%22%20fill-opacity%3D%220.6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%220.6%22/%3E%3Cpolygon%20points%3D%2227.68%2C50.32%2032.00%2C48.40%2032.00%2C42.40%2027.68%2C44.32%22%20fill%3D%22%23D55E00%22%20fill-opacity%3D%220.6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%220.6%22/%3E%3Cpolygon%20points%3D%2232.00%2C48.40%2036.32%2C46.48%2036.32%2C35.48%2032.00%2C37.40%22%20fill%3D%22%23D55E00%22%20fill-opacity%3D%220.6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%220.6%22/%3E%3Cpolygon%20points%3D%2236.32%2C46.48%2040.64%2C44.56%2040.64%2C36.56%2036.32%2C38.48%22%20fill%3D%22%23D55E00%22%20fill-opacity%3D%220.6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%220.6%22/%3E%3Cpolygon%20points%3D%2240.64%2C44.56%2044.96%2C42.64%2044.96%2C39.64%2040.64%2C41.56%22%20fill%3D%22%23D55E00%22%20fill-opacity%3D%220.6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%220.6%22/%3E%3Cpolygon%20points%3D%2255.04%2C42.64%2059.36%2C44.56%2059.36%2C43.56%2055.04%2C41.64%22%20fill%3D%22%2356B4E9%22%20fill-opacity%3D%220.75%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%220.6%22/%3E%3Cpolygon%20points%3D%2259.36%2C44.56%2063.68%2C46.48%2063.68%2C43.48%2059.36%2C41.56%22%20fill%3D%22%2356B4E9%22%20fill-opacity%3D%220.75%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%220.6%22/%3E%3Cpolygon%20points%3D%2263.68%2C46.48%2068.00%2C48.40%2068.00%2C41.40%2063.68%2C39.48%22%20fill%3D%22%2356B4E9%22%20fill-opacity%3D%220.75%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%220.6%22/%3E%3Cpolygon%20points%3D%2268.00%2C48.40%2072.32%2C50.32%2072.32%2C39.32%2068.00%2C37.40%22%20fill%3D%22%2356B4E9%22%20fill-opacity%3D%220.75%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%220.6%22/%3E%3Cpolygon%20points%3D%2272.32%2C50.32%2076.64%2C52.24%2076.64%2C45.24%2072.32%2C43.32%22%20fill%3D%22%2356B4E9%22%20fill-opacity%3D%220.75%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%220.6%22/%3E%3Cpolygon%20points%3D%2276.64%2C52.24%2080.96%2C54.16%2080.96%2C51.16%2076.64%2C49.24%22%20fill%3D%22%2356B4E9%22%20fill-opacity%3D%220.75%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%220.6%22/%3E%3Cpolygon%20points%3D%2255.04%2C42.64%2059.36%2C44.56%2059.36%2C41.56%2055.04%2C39.64%22%20fill%3D%22%23D55E00%22%20fill-opacity%3D%220.6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%220.6%22/%3E%3Cpolygon%20points%3D%2259.36%2C44.56%2063.68%2C46.48%2063.68%2C38.48%2059.36%2C36.56%22%20fill%3D%22%23D55E00%22%20fill-opacity%3D%220.6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%220.6%22/%3E%3Cpolygon%20points%3D%2263.68%2C46.48%2068.00%2C48.40%2068.00%2C37.40%2063.68%2C35.48%22%20fill%3D%22%23D55E00%22%20fill-opacity%3D%220.6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%220.6%22/%3E%3Cpolygon%20points%3D%2268.00%2C48.40%2072.32%2C50.32%2072.32%2C44.32%2068.00%2C42.40%22%20fill%3D%22%23D55E00%22%20fill-opacity%3D%220.6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%220.6%22/%3E%3Cpolygon%20points%3D%2272.32%2C50.32%2076.64%2C52.24%2076.64%2C49.24%2072.32%2C47.32%22%20fill%3D%22%23D55E00%22%20fill-opacity%3D%220.6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%220.6%22/%3E%3Cpolygon%20points%3D%2276.64%2C52.24%2080.96%2C54.16%2080.96%2C53.16%2076.64%2C51.24%22%20fill%3D%22%23D55E00%22%20fill-opacity%3D%220.6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%220.6%22/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--bg:#f2f5f8;--panel:#ffffff;--ink:#0e1a24;--mut:#51606c;--line:#d6dee6;--grid:#e7ecf1;--acc:#0068a6;--accsoft:#e6f1fa;--logo2:#d55e00;--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--ok:#16724f;--warn:#965700;--bad:#b3362b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1319;--panel:#161d24;--ink:#edf2f6;--mut:#a2afba;--line:#2d3843;--grid:#25303a;--acc:#6cb8ec;--accsoft:#16293a;--logo2:#e8803f;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--ok:#55c79b;--warn:#e2a64d;--bad:#f0857a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1319;--panel:#161d24;--ink:#edf2f6;--mut:#a2afba;--line:#2d3843;--grid:#25303a;--acc:#6cb8ec;--accsoft:#16293a;--logo2:#e8803f;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--ok:#55c79b;--warn:#e2a64d;--bad:#f0857a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+header{border-bottom:1px solid var(--line);background:var(--panel)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+header .wrap{padding-top:18px}
+.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand .logo{width:58px;height:auto;flex:none}
+.brand .name{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 240px}
+h1{font-size:1.65rem;line-height:1.1;margin:0;letter-spacing:-.015em;font-weight:700}
+h1 span{color:var(--mut);font-weight:500;font-size:1rem;letter-spacing:0;margin-left:6px}
+.badge{margin-left:auto;font-size:.8rem;color:var(--acc);background:var(--accsoft);border-radius:999px;padding:5px 11px;white-space:nowrap}
+@media (max-width:620px){.badge{margin-left:0}}
+.intro{color:var(--mut);margin:0 0 18px;max-width:78ch;font-size:.95rem}
+.intro b{color:var(--ink)}
+h2{font-size:1.1rem;margin:0 0 10px;line-height:1.3}
+h3{font-size:1rem;margin:0 0 6px}
+.lead{color:var(--mut);margin:4px 0 14px;max-width:70ch}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{font:inherit;border:0;background:none;color:var(--mut);padding:10px 14px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc);font-weight:600}
+.tabs button .k{display:inline-grid;place-items:center;width:1.45em;height:1.45em;border-radius:50%;background:var(--grid);color:var(--mut);font-size:.75rem;font-weight:600;margin-right:7px}
+.tabs button[aria-selected=true] .k{background:var(--acc);color:var(--panel)}
+main.wrap{padding:22px 16px 60px}
+section[role=tabpanel][hidden]{display:none}
+.cols{display:grid;grid-template-columns:minmax(260px,320px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.stack{display:grid;gap:18px;min-width:0}
+fieldset{border:0;padding:0;margin:0 0 14px;min-width:0}
+legend{font-weight:600;padding:0;margin-bottom:4px}
+label.row{display:grid;grid-template-columns:1fr 92px;gap:10px;align-items:center;margin:7px 0}
+label.full{display:grid;gap:4px;margin:8px 0}
+small{display:block;color:var(--mut);font-size:.8rem;line-height:1.3}
+input,select,textarea{font:inherit;width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+textarea{min-height:130px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.btn{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 13px;cursor:pointer}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--panel);font-weight:600}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.err{color:var(--bad);font-size:.9rem;margin:4px 0 0}.err:empty{display:none}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:500;font-size:.84rem}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}td.n{white-space:nowrap}td:first-child{min-width:9.5em}
+.scroll{overflow-x:auto}
+.tag{font-weight:600;white-space:nowrap}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.say{background:var(--accsoft);border-radius:10px;padding:12px 14px;margin:0}
+.mut{color:var(--mut);font-size:.9rem}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.86rem;color:var(--mut);margin:2px 0 4px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.ch{position:relative}svg{display:block;width:100%;height:auto}
+svg text{fill:var(--mut);font-size:12px;font-family:inherit}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:.82rem;box-shadow:0 3px 12px rgb(0 0 0/.14);white-space:nowrap}
+.tip[hidden]{display:none}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg label{border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:.93rem}.seg label:has(input:checked){border-color:var(--acc);background:var(--accsoft)}.seg input{width:auto;margin:0 6px 0 0}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;font:inherit;margin:0}
+.rules{display:grid;gap:14px;max-width:74ch}
+.result{border:2px solid var(--acc)}.result .big{font-size:1.35rem;font-weight:700;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+.result ul{margin:8px 0 0;padding-left:20px;color:var(--mut);font-size:.92rem}.result li{margin:3px 0}.rules p{margin:0}
+body.drop::after{content:"Drop a CSV or TSV table to analyse it";position:fixed;inset:12px;border:3px dashed var(--acc);border-radius:16px;background:color-mix(in srgb,var(--bg) 82%,transparent);display:grid;place-items:center;font-size:1.3rem;font-weight:600;color:var(--acc);pointer-events:none;z-index:9}
+html.native header .wrap{padding-top:12px}
+footer{color:var(--mut);font-size:.82rem;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="10 33 80 63" class="logo" aria-hidden="true" focusable="false"><polygon points="14,78 50,62 86,78 50,94" fill="#0072B2" fill-opacity="0.30"/><polygon points="14,68 50,52 86,68 50,84" fill="#0072B2" fill-opacity="0.55"/><polygon points="14,58 50,42 86,58 50,74" fill="#EAF4FB" stroke="#0072B2" stroke-width="3" stroke-linejoin="round"/><circle cx="39" cy="58" r="3.2" fill="#D55E00"/><circle cx="50" cy="51" r="3.2" fill="#D55E00"/><circle cx="61" cy="59" r="3.2" fill="#D55E00"/><circle cx="51" cy="65" r="3.2" fill="#D55E00"/><polygon points="19.04,54.16 23.36,52.24 23.36,49.24 19.04,51.16" fill="#56B4E9" fill-opacity="0.75" stroke="#FFFFFF" stroke-width="0.6"/><polygon points="23.36,52.24 27.68,50.32 27.68,43.32 23.36,45.24" fill="#56B4E9" fill-opacity="0.75" stroke="#FFFFFF" stroke-width="0.6"/><polygon points="27.68,50.32 32.00,48.40 32.00,37.40 27.68,39.32" fill="#56B4E9" fill-opacity="0.75" stroke="#FFFFFF" stroke-width="0.6"/><polygon points="32.00,48.40 36.32,46.48 36.32,39.48 32.00,41.40" fill="#56B4E9" fill-opacity="0.75" stroke="#FFFFFF" stroke-width="0.6"/><polygon points="36.32,46.48 40.64,44.56 40.64,41.56 36.32,43.48" fill="#56B4E9" fill-opacity="0.75" stroke="#FFFFFF" stroke-width="0.6"/><polygon points="40.64,44.56 44.96,42.64 44.96,41.64 40.64,43.56" fill="#56B4E9" fill-opacity="0.75" stroke="#FFFFFF" stroke-width="0.6"/><polygon points="19.04,54.16 23.36,52.24 23.36,51.24 19.04,53.16" fill="#D55E00" fill-opacity="0.6" stroke="#FFFFFF" stroke-width="0.6"/><polygon points="23.36,52.24 27.68,50.32 27.68,47.32 23.36,49.24" fill="#D55E00" fill-opacity="0.6" stroke="#FFFFFF" stroke-width="0.6"/><polygon points="27.68,50.32 32.00,48.40 32.00,42.40 27.68,44.32" fill="#D55E00" fill-opacity="0.6" stroke="#FFFFFF" stroke-width="0.6"/><polygon points="32.00,48.40 36.32,46.48 36.32,35.48 32.00,37.40" fill="#D55E00" fill-opacity="0.6" stroke="#FFFFFF" stroke-width="0.6"/><polygon points="36.32,46.48 40.64,44.56 40.64,36.56 36.32,38.48" fill="#D55E00" fill-opacity="0.6" stroke="#FFFFFF" stroke-width="0.6"/><polygon points="40.64,44.56 44.96,42.64 44.96,39.64 40.64,41.56" fill="#D55E00" fill-opacity="0.6" stroke="#FFFFFF" stroke-width="0.6"/><polygon points="55.04,42.64 59.36,44.56 59.36,43.56 55.04,41.64" fill="#56B4E9" fill-opacity="0.75" stroke="#FFFFFF" stroke-width="0.6"/><polygon points="59.36,44.56 63.68,46.48 63.68,43.48 59.36,41.56" fill="#56B4E9" fill-opacity="0.75" stroke="#FFFFFF" stroke-width="0.6"/><polygon points="63.68,46.48 68.00,48.40 68.00,41.40 63.68,39.48" fill="#56B4E9" fill-opacity="0.75" stroke="#FFFFFF" stroke-width="0.6"/><polygon points="68.00,48.40 72.32,50.32 72.32,39.32 68.00,37.40" fill="#56B4E9" fill-opacity="0.75" stroke="#FFFFFF" stroke-width="0.6"/><polygon points="72.32,50.32 76.64,52.24 76.64,45.24 72.32,43.32" fill="#56B4E9" fill-opacity="0.75" stroke="#FFFFFF" stroke-width="0.6"/><polygon points="76.64,52.24 80.96,54.16 80.96,51.16 76.64,49.24" fill="#56B4E9" fill-opacity="0.75" stroke="#FFFFFF" stroke-width="0.6"/><polygon points="55.04,42.64 59.36,44.56 59.36,41.56 55.04,39.64" fill="#D55E00" fill-opacity="0.6" stroke="#FFFFFF" stroke-width="0.6"/><polygon points="59.36,44.56 63.68,46.48 63.68,38.48 59.36,36.56" fill="#D55E00" fill-opacity="0.6" stroke="#FFFFFF" stroke-width="0.6"/><polygon points="63.68,46.48 68.00,48.40 68.00,37.40 63.68,35.48" fill="#D55E00" fill-opacity="0.6" stroke="#FFFFFF" stroke-width="0.6"/><polygon points="68.00,48.40 72.32,50.32 72.32,44.32 68.00,42.40" fill="#D55E00" fill-opacity="0.6" stroke="#FFFFFF" stroke-width="0.6"/><polygon points="72.32,50.32 76.64,52.24 76.64,49.24 72.32,47.32" fill="#D55E00" fill-opacity="0.6" stroke="#FFFFFF" stroke-width="0.6"/><polygon points="76.64,52.24 80.96,54.16 80.96,53.16 76.64,51.24" fill="#D55E00" fill-opacity="0.6" stroke="#FFFFFF" stroke-width="0.6"/></svg><div class="name"><h1>hierscope<span>web app</span></h1>
+<span class="mut">False-positive rates of analyses of nested microscopy data: cells within images within animals or donors</span></div>
+<span class="badge">Runs on this device · no data leave it</span></div>
+<p class="lead">Open your table of cells or images and get the p-value of the recommended analysis, with the animal or donor as the experimental unit, together with how often the usual cell-level analyses would report a difference that does not exist. Before an experiment, plan the number of animals and images.</p>
+<div class="tabs" role="tablist" aria-label="Tools">
+<button role="tab" id="t-data" aria-controls="p-data" aria-selected="true"><span class="k">1</span>Analyse my table</button>
+<button role="tab" id="t-plan" aria-controls="p-plan" aria-selected="false" tabindex="-1"><span class="k">2</span>Plan a study</button>
+<button role="tab" id="t-why" aria-controls="p-why" aria-selected="false" tabindex="-1"><span class="k">3</span>Why it happens</button>
+<button role="tab" id="t-read" aria-controls="p-read" aria-selected="false" tabindex="-1"><span class="k">4</span>Check a published result</button>
+</div></div></header>
+<main class="wrap">
+
+<section role="tabpanel" id="p-plan" aria-labelledby="t-plan" hidden><p class="intro"><b>Before an experiment.</b> Enter the design and the expected variation between animals and images. The table gives the false-positive rate of each common analysis; the curves show what more images or more animals change; the last panel gives the number of animals for the valid analysis.</p><div class="cols">
+<form class="panel" id="plan" autocomplete="off">
+<fieldset><legend>Comparison</legend><label class="full"><select name="k" aria-label="Comparison"><option value="between">Measurement, two groups of animals</option><option value="within">Measurement, two conditions in the same animals</option><option value="counts">Counts per image, two groups</option></select></label></fieldset>
+<fieldset><legend>Design</legend><div id="pd"></div></fieldset>
+<fieldset><legend>Variation</legend><div id="pv"></div></fieldset>
+<fieldset id="pe"><legend>Effect to detect</legend><label class="row"><span>Difference<small>in SDs of single cells</small></span><input type="number" name="eff" value="0.8" min="0.05" max="10" step="0.05"></label><label class="row"><span>Power wanted</span><input type="number" name="pow" value="0.8" min="0.1" max="0.99" step="0.05"></label></fieldset>
+<p class="err" id="perr" role="alert"></p>
+</form>
+<div class="stack">
+<div class="panel" aria-live="polite"><h2>How often each analysis reports a difference that does not exist</h2><div class="scroll" id="ptab"></div><div id="psay" style="margin-top:14px"></div></div>
+<div class="two">
+<div class="panel"><h3>If you take more images</h3><div id="c1"></div></div>
+<div class="panel"><h3>If you add animals</h3><div id="c2"></div></div>
+</div>
+<div class="panel" id="powp"><h2>Sample size for the valid analysis</h2><div id="pows"></div></div>
+</div></div></section>
+
+<section role="tabpanel" id="p-data" aria-labelledby="t-data"><p class="intro"><b>Your data.</b> Paste or open a table with one row per cell or image. hierscope finds the design and the type of measurement, chooses the analysis (as the hierscope Python package does) and reports its p-value with the animal as the unit. It also estimates the variation between animals and images and predicts, with a 90% range, the false-positive rate of analyses that treat cells or images as independent.</p><div class="cols">
+<form class="panel" id="data" autocomplete="off">
+<fieldset><legend>Table</legend><label class="full"><span class="mut">One row per cell or per image, first row with column names (CSV, TSV or pasted from a spreadsheet).</span><textarea id="txt" aria-label="Table" spellcheck="false"></textarea></label>
+<div class="btns"><label class="btn">Open file<input type="file" id="file" accept=".csv,.tsv,.txt" hidden></label><button type="button" class="btn" id="demo">Use example</button></div></fieldset>
+<div id="map" hidden><fieldset><legend>Columns</legend>
+<label class="full"><span>Measurement</span><select name="y"></select></label>
+<label class="full"><span>Group or condition</span><select name="g"></select></label>
+<label class="full"><span>Animal or donor</span><select name="u"></select></label>
+<label class="full"><span>Image (optional)</span><select name="s"></select></label>
+<label class="full"><span>Exposure (counts; optional)</span><select name="exposure"></select></label>
+<label class="full"><span>Scale</span><select name="tr"><option value="auto" selected>Recommended for these values</option><option value="id">As measured</option><option value="log">log(x), positive measures</option><option value="log1p">log(1 + x), counts</option></select></label></fieldset>
+<button class="btn p">Analyse</button></div>
+<p class="err" id="derr" role="alert"></p>
+</form>
+<div class="stack" id="dout"><div class="panel"><h2>What you get</h2><p class="mut" style="margin:0">The design found in your table, the variation between animals and images, the predicted error rate of each analysis, unit-level tests with confidence intervals, a plot with one point per animal, and a methods paragraph.</p></div></div>
+</div></section>
+
+<section role="tabpanel" id="p-read" aria-labelledby="t-read" hidden><p class="intro"><b>When only a p-value is available</b> (a published study without its data). Many papers test cells or images as if they were independent animals. Enter the reported p-value and the design: hierscope gives the p-value that the same statistic would have had with the animal as the unit, for a range of plausible intraclass correlations. A p-value below 0.05 can become non-significant once the animals, not the cells, carry the comparison.</p><div class="cols">
+<form class="panel" id="read" autocomplete="off">
+<fieldset><legend>Published analysis</legend><label class="full"><select name="k" aria-label="Published analysis"><option value="wald">GLMM of counts, Wald p-value</option><option value="row">t-test on all cells</option><option value="field">t-test on images</option></select></label>
+<label class="row"><span>Published p-value</span><input type="number" name="p" value="0.016" min="0.0000001" max="0.9" step="any"></label></fieldset>
+<fieldset><legend>Design</legend><div id="rd"></div></fieldset><p class="err" id="rerr" role="alert"></p>
+</form>
+<div class="panel" aria-live="polite"><h2>The published p-value with the animal as the unit</h2><div id="rout"></div><p class="mut">Balanced two-group designs. The result depends on the intraclass correlations you enter; they are rarely published, so the table shows a range. It does not replace a re-analysis of the data. For t-tests, the calculation follows the approach of Hedges (2009).</p></div>
+</div></section>
+
+<section role="tabpanel" id="p-why" aria-labelledby="t-why" hidden><p class="intro"><b>The reasons behind the numbers.</b> Short rules that explain the results of the other tabs.</p><div class="panel"><div class="rules">
+<h2 style="margin:0">Rules behind the predictions</h2>
+<div><h3>An analysis is valid when it divides by the right variation</h3><p>The first three rules hold for balanced designs. The comparison of two groups of animals must be judged against the variation between animals. If the error term also contains the smaller variation between images or cells, the false-positive rate is above 5%.</p></div>
+<div><h3>More images make a wrong analysis worse</h3><p>With a fixed number of animals, its false-positive rate approaches 100% as images are added.</p></div>
+<div><h3>More animals do not repair it</h3><p>With a fixed number of images per animal, the rate approaches a constant above 5%, not 5%.</p></div>
+<div><h3>Within-animal comparisons need the animal × condition effect</h3><p>When both conditions are measured in every animal (for example two brain regions), a mixed model with animal and image effects but without the animal × condition effect is anti-conservative if the difference varies between animals, and imaging more fields makes it worse. Use the paired animal-level test or include (1 | animal : condition).</p></div>
+<div><h3>Count models: a bound of 18.5% with three animals per group</h3><p>When the groups are different animals, the Wald test of a count mixed model has a model-based upper bound of 18.5% false positives with three animals per group, 11.8% with five and 7.9% with ten; for larger n the bound is about 5% + 25%/n. Between-within degrees of freedom lower it to 8.6% with three animals (about 5% + 11.5%/n). Multiplying the Wald statistic by √((n − 1)/n) and using 2n − 2 degrees of freedom keeps the rate at or below 5% within the same approximation. These bounds are for groups of different animals, not for comparisons within animals.</p></div>
+<div><h3>Rank tests do not help</h3><p>A Mann–Whitney test on all cells is nearly as wrong as the t-test on all cells (13–84% in our simulations), because cells of the same animal are not independent, whatever the test. hierscope predicts its rate from rank-normal scores, so the prediction does not change when the data are transformed (for example log). With skewed data and few animals, the prediction is about 2 percentage points too low on average.</p></div>
+<div><h3>Error rates estimated from a pilot are uncertain</h3><p>With few animals, the variation between animals is imprecise. "Analyse my table" therefore gives each predicted rate with a 90% range. With three animals per group the range is typically 24 (images) to 36 (cells) percentage points wide.</p></div>
+<p class="mut">The first three rules restate known results (Box 1954; Scariano and Davenport 1987; Hedges 2009). The rules for count models, for the Mann–Whitney test and for mixed models that omit the animal × condition effect, and the 90% ranges, are the extensions described in the hierscope paper.</p><p class="mut">Research prototype, not yet peer reviewed. Mixed models, GLMMs, Bayesian models and image analysis are available in the Python package.</p>
+</div></div></section>
+</main>
+<footer class="wrap">hierscope web app <span id="ver"></span> · the same predictions as the hierscope Python package (image analysis and mixed models: Python package and napari plugin) · GPL-3.0-or-later</footer>
+<script>/* Predicted false-positive rate of analyses of nested data. Same formulas as hierscope.fpr (Python): balanced designs in
+   closed form; tables whose groups vary between units with their actual numbers (exactRate, v4).
+   All computation is local; nothing is sent anywhere. */
+(function (root) {
+  "use strict";
+  var LG = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+  function lgamma(x) {
+    var y = x, t = x + 5.5, s = 1.000000000190015;
+    t -= (x + 0.5) * Math.log(t);
+    for (var j = 0; j < 6; j++) s += LG[j] / ++y;
+    return -t + Math.log(2.5066282746310005 * s / x);
+  }
+  function betacf(a, b, x) {
+    var tiny = 1e-300, c = 1, d = 1 - (a + b) * x / (a + 1);
+    if (Math.abs(d) < tiny) d = tiny;
+    d = 1 / d;
+    var h = d;
+    for (var m = 1; m <= 500; m++) {
+      var m2 = 2 * m, aa = m * (b - m) * x / ((a + m2 - 1) * (a + m2));
+      d = 1 + aa * d; if (Math.abs(d) < tiny) d = tiny;
+      c = 1 + aa / c; if (Math.abs(c) < tiny) c = tiny;
+      d = 1 / d; h *= d * c;
+      aa = -(a + m) * (a + b + m) * x / ((a + m2) * (a + m2 + 1));
+      d = 1 + aa * d; if (Math.abs(d) < tiny) d = tiny;
+      c = 1 + aa / c; if (Math.abs(c) < tiny) c = tiny;
+      d = 1 / d;
+      var del = d * c;
+      h *= del;
+      if (Math.abs(del - 1) < 1e-14) break;
+    }
+    return h;
+  }
+  function ibeta(a, b, x) {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    var bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+    return x < (a + 1) / (a + b + 2) ? bt * betacf(a, b, x) / a : 1 - bt * betacf(b, a, 1 - x) / b;
+  }
+  function tTwoSided(t, df) { return ibeta(df / 2, 0.5, df / (df + t * t)); }
+  function bisect(f, lo, hi) {
+    for (var i = 0; i < 200; i++) { var mid = (lo + hi) / 2; if (f(mid) > 0) lo = mid; else hi = mid; }
+    return (lo + hi) / 2;
+  }
+  function tCrit(df, alpha) { return bisect(function (t) { return tTwoSided(t, df) - alpha; }, 0, 1e4); }
+  function normTwoSided(z) { return erfc(Math.abs(z) / Math.SQRT2); }
+  function gammp(a, x) {
+    if (x <= 0) return 0;
+    if (x < a + 1) {
+      var ap = a, sum = 1 / a, del = sum;
+      for (var n = 0; n < 2000; n++) { ap++; del *= x / ap; sum += del; if (Math.abs(del) < Math.abs(sum) * 1e-15) break; }
+      return sum * Math.exp(-x + a * Math.log(x) - lgamma(a));
+    }
+    var b = x + 1 - a, c = 1e300, d = 1 / b, h = d;
+    for (var i = 1; i < 2000; i++) {
+      var an = -i * (i - a); b += 2; d = an * d + b; if (Math.abs(d) < 1e-300) d = 1e-300;
+      c = b + an / c; if (Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d; var dl = d * c; h *= dl;
+      if (Math.abs(dl - 1) < 1e-15) break;
+    }
+    return 1 - Math.exp(-x + a * Math.log(x) - lgamma(a)) * h;
+  }
+  function erfc(x) { return x < 0 ? 2 - erfc(-x) : 1 - gammp(0.5, x * x); }
+  function chi2Inv(p, df) { return bisect(function (x) { return p - gammp(df / 2, x / 2); }, 0, df + 40 * Math.sqrt(2 * df) + 60); }
+
+  /* P(sum lambda_i chi2(df_i) > 0), Imhof 1961 */
+  function imhof(lam, df, nGrid) {
+    var mx = Math.max.apply(null, lam.map(Math.abs)), L = [], D = [];
+    lam.forEach(function (l, i) { if (Math.abs(l) > 1e-12 * mx && df[i] > 0) { L.push(l / mx); D.push(df[i]); } });
+    if (L.every(function (l) { return l <= 0; })) return 0;
+    if (L.every(function (l) { return l >= 0; })) return 1;
+    function f(w) {
+      var u = w / (1 - w), th = 0, lr = 0, i;
+      if (u === 0) { th = 0; for (i = 0; i < L.length; i++) th += D[i] * L[i]; return 0.5 * th; }
+      for (i = 0; i < L.length; i++) { var lu = L[i] * u; th += D[i] * Math.atan(lu); lr += D[i] * Math.log1p(lu * lu); }
+      return Math.sin(0.5 * th) / u * Math.exp(-0.25 * lr) / ((1 - w) * (1 - w));
+    }
+    /* composite Simpson on a grid refined near w = 0, where the integrand is concentrated when df are large */
+    var N = nGrid ? 2 * Math.ceil(nGrid / 2) : 60000, s = 0;
+    function g(v) { var w = v * v * v; return f(w) * 3 * v * v; }
+    var b = Math.cbrt(1 - 1e-7), h = b / N;
+    for (var k = 0; k <= N; k++) s += (k === 0 || k === N ? 1 : k % 2 ? 4 : 2) * g(k * h);
+    return Math.min(1, Math.max(0, 0.5 + s * h / 3 / Math.PI));
+  }
+  function ems(L0, terms, alpha, nGrid) {
+    var t = terms.filter(function (x) { return x[1] > 0; }), nu = t.reduce(function (a, x) { return a + x[1]; }, 0);
+    var tc = tCrit(nu, alpha);
+    return imhof([L0].concat(t.map(function (x) { return -tc * tc * x[0] / nu; })), [1].concat(t.map(function (x) { return x[1]; })), nGrid);
+  }
+  /* d: {layout:'between'|'within', n, f, m, vu, vs, vug}; total variance 1. nGrid: optional Simpson grid (default 60000) */
+  function gaussian(d, alpha, nGrid) {
+    var ve = 1 - d.vu - d.vs - (d.layout === "within" ? d.vug : 0), n = d.n, f = d.f, m = d.m, F = ve + m * d.vs, out = [];
+    if (d.layout === "between") {
+      var L = F + m * f * d.vu;
+      out.push(["row", ems(L, [[L, 2 * n - 2], [F, 2 * n * (f - 1)], [ve, 2 * n * f * (m - 1)]], alpha, nGrid)]);
+      out.push(["field", ems(L, [[L, 2 * n - 2], [F, 2 * n * (f - 1)]], alpha, nGrid)]);
+      out.push(["unit", alpha]);
+    } else {
+      var W = F + m * f * d.vug, U = W + 2 * m * f * d.vu;
+      out.push(["row", ems(W, [[U, n - 1], [W, n - 1], [F, 2 * n * (f - 1)], [ve, 2 * n * f * (m - 1)]], alpha, nGrid)]);
+      out.push(["field", ems(W, [[U, n - 1], [W, n - 1], [F, 2 * n * (f - 1)]], alpha, nGrid)]);
+      out.push(["lmm", ems(W, [[W, n - 1], [F, 2 * n * (f - 1)]], alpha, nGrid)]);
+      out.push(["paired", alpha]);
+    }
+    return out;
+  }
+  /* counts between units: {n, f, mean, su, sf} */
+  function counts(d, alpha) {
+    var e = Math.exp((d.su * d.su + d.sf * d.sf) / 2) / d.mean, tau = d.su * d.su + (d.sf * d.sf + e) / d.f, nu = 2 * d.n - 2, N = 2 * d.n;
+    var z = bisect(function (x) { return normTwoSided(x) - alpha; }, 0, 40), t = tCrit(nu, alpha);
+    function rate(c, phi) {
+      var K = 400, s = 0;
+      for (var k = 0; k < K; k++) s += normTwoSided(c * Math.sqrt(Math.max(chi2Inv((k + 0.5) / K, nu) / N, phi)));
+      return s / K;
+    }
+    var p1 = e / d.f / tau, p2 = (d.sf * d.sf + e) / d.f / tau;
+    return [["w1", rate(z, p1)], ["w2", rate(z, p2)], ["b1", rate(t, p1)], ["b2", rate(t, p2)], ["unit", alpha]];
+  }
+  function zFromP(p) { return bisect(function (x) { return normTwoSided(x) - p; }, 0, 40); }
+  root.FPR = { gaussian: gaussian, counts: counts, tCrit: tCrit, imhof: imhof, _: { tCrit: tCrit, tTwo: tTwoSided, chi2Inv: chi2Inv, erfc: erfc, zFromP: zFromP } };
+})(typeof window !== "undefined" ? window : globalThis);
+/* ---- additions: power, descriptive audit, unit-level tests, recalibrated p-values ---- */
+(function (root) {
+  "use strict";
+  var Q = root.FPR._;
+  function mean(a) { var m = a.reduce(function (x, y) { return x + y; }, 0) / a.length; return m + a.reduce(function (s, x) { return s + (x - m); }, 0) / a.length; } /* second pass: removes the rounding error of long sums */
+  function vari(a) { var m = mean(a); return a.reduce(function (s, x) { return s + (x - m) * (x - m); }, 0) / (a.length - 1); }
+  /* two-sided power of a t-test with noncentrality d and df degrees of freedom */
+  function power(d, df, alpha) {
+    var tc = Q.tCrit(df, alpha), K = 600, s = 0;
+    for (var k = 0; k < K; k++) {
+      var c = tc * Math.sqrt(Q.chi2Inv((k + 0.5) / K, df) / df);
+      s += 0.5 * Q.erfc((c - d) / Math.SQRT2) + 0.5 * Q.erfc((c + d) / Math.SQRT2);
+    }
+    return s / K;
+  }
+  function unitVar(d) { var ve = 1 - d.vu - d.vs - (d.layout === "within" ? d.vug : 0); return d.layout === "within" ? 2 * (d.vug + d.vs / d.f + ve / (d.f * d.m)) : 2 * (d.vu + d.vs / d.f + ve / (d.f * d.m)); }
+  function powerUnit(d, effect, alpha) { var df = d.layout === "within" ? d.n - 1 : 2 * d.n - 2; return df < 1 ? 0 : power(effect / Math.sqrt(unitVar(d) / d.n), df, alpha); }
+  function needN(d, effect, target, alpha) {
+    for (var n = 2; n <= 500; n++) { var e = Object.assign({}, d, { n: n }); if (powerUnit(e, effect, alpha) >= target) return n; }
+    return null;
+  }
+  function welch(a, b) {
+    var va = vari(a) / a.length, vb = vari(b) / b.length, df = (va + vb) * (va + vb) / (va * va / (a.length - 1) + vb * vb / (b.length - 1));
+    var d = mean(b) - mean(a), se = Math.sqrt(va + vb), t = d / se, tc = Q.tCrit(df, 0.05);
+    return { diff: d, se: se, t: t, df: df, p: Q.tTwo(Math.abs(t), df), lo: d - tc * se, hi: d + tc * se, n: [a.length, b.length] };
+  }
+  function pairedT(x) { var m = mean(x), se = Math.sqrt(vari(x) / x.length), df = x.length - 1, tc = Q.tCrit(df, 0.05); return { diff: m, se: se, t: m / se, df: df, p: Q.tTwo(Math.abs(m / se), df), lo: m - tc * se, hi: m + tc * se, n: [x.length] }; }
+  function groupBy(rows, key) { var o = new Map(); rows.forEach(function (r) { var k = key(r); if (!o.has(k)) o.set(k, []); o.get(k).push(r); }); return o; }
+  /* means of images, then of units in each group; e: largest size of the rounding error of a value of the unit */
+  function average(rows, fkey) {
+    var fields = [], cells = [];
+    groupBy(rows, fkey).forEach(function (v) { fields.push({ u: v[0].u, g: v[0].g, m: mean(v.map(function (r) { return r.y; })), n: v.length, v: v }); });
+    groupBy(fields, function (f) { return f.u + "\u0001" + f.g; }).forEach(function (v) { cells.push({ u: v[0].u, g: v[0].g, m: mean(v.map(function (f) { return f.m; })), k: v.length, n: v.reduce(function (s, f) { return s + f.n; }, 0),
+      e: v.reduce(function (m, f) { return f.v.reduce(function (q, r) { return Math.max(q, r.e === undefined ? Math.abs(r.y) : r.e); }, m); }, 0) }); });
+    return { fields: fields, cells: cells };
+  }
+  /* Rows for the permutation test. Whole numbers (not transformed) are stored exactly, and a level common to both groups, or
+     to both conditions of a unit, cancels in every rearrangement. It is subtracted first: the rounding error then follows
+     the differences, not the level. As _compared_means in hierscope.stats.engines. */
+  function centred(rows, within) {
+    if (!rows.every(function (r) { return Number.isSafeInteger(r.y) && (r.e === undefined || r.e === Math.abs(r.y)); })) return rows;
+    var first = new Map(), mid = rows.map(function (r) { return r.y; }).sort(function (a, b) { return a - b; })[rows.length >> 1];
+    rows.forEach(function (r) { if (!first.has(r.u)) first.set(r.u, r.y); });
+    return rows.map(function (r) { return { y: r.y - (within ? first.get(r.u) : mid), g: r.g, u: r.u, s: r.s }; });
+  }
+  /* rows: {y, g, u, s, e}; e: size of the rounding error of y in units of its precision (default |y|); returns layout, unit table, nested ANOVA components and tests */
+  function analyse(rows, hasField) {
+    var gs = Array.from(new Set(rows.map(function (r) { return r.g; }))).sort(), units = groupBy(rows, function (r) { return r.u; });
+    var within = false, between = false;
+    units.forEach(function (v) { if (new Set(v.map(function (r) { return r.g; })).size > 1) within = true; else between = true; });
+    var fkey = function (r) { return hasField ? r.u + "\u0001" + r.g + "\u0001" + r.s : r.u + "\u0001" + r.g; };
+    var N = rows.length, avg = average(rows, fkey), fields = avg.fields, cells = avg.cells, pc = average(centred(rows, within), fkey).cells;
+    var Y = { layout: within ? "within" : "between", mixed: within && between, groups: gs, fields: fields, cells: cells, N: N, nUnits: units.size, nFields: fields.length };
+    /* components: unweighted-means nested ANOVA on cells, fields and rows, group means removed */
+    var sse = 0, dfe = 0, ssf = 0, dff = 0;
+    fields.forEach(function (f) { f.v.forEach(function (r) { sse += (r.y - f.m) * (r.y - f.m); }); dfe += f.n - 1; });
+    groupBy(fields, function (f) { return f.u + "\u0001" + f.g; }).forEach(function (v) { var m = mean(v.map(function (f) { return f.m; })); v.forEach(function (f) { ssf += (f.m - m) * (f.m - m); }); dff += v.length - 1; });
+    var mh = 1 / mean(fields.map(function (f) { return 1 / f.n; })), kh = 1 / mean(cells.map(function (c) { return 1 / c.k; }));
+    var ve = dfe ? sse / dfe : 0, msf = dff ? ssf / dff : null, vs = msf === null ? 0 : Math.max(msf - ve / mh, 0), v1 = msf === null ? ve / mh : Math.max(msf, vs + ve / mh);
+    var vu, vug = 0;
+    if (Y.layout === "between") {
+      var ss = 0, df = 0; gs.forEach(function (g) { var a = cells.filter(function (c) { return c.g === g; }).map(function (c) { return c.m; }); if (a.length > 1) { ss += vari(a) * (a.length - 1); df += a.length - 1; } });
+      vu = Math.max(ss / df - v1 / kh, 0); Y.dfu = df;
+    } else {
+      var d = [], s2 = [], dp = [], de = []; units.forEach(function (_, u) { var a = cells.filter(function (c) { return c.u === u; }); if (a.length === 2) { var A = a.find(function (c) { return c.g === gs[0]; }), B = a.find(function (c) { return c.g === gs[1]; }); d.push(B.m - A.m); var pA = pc[cells.indexOf(A)], pB = pc[cells.indexOf(B)]; dp.push(pB.m - pA.m); de.push(pA.e + pB.e); s2.push((A.m + B.m) / 2); } });
+      var vd = d.length > 1 ? vari(d) : 0; vug = Math.max(vd / 2 - v1 / kh, 0); vu = s2.length > 1 ? Math.max(vari(s2) - vd / 4, 0) : 0; Y.diffs = d; Y.avgs = s2;
+    }
+    Y.ss = { sse: sse, dfe: dfe, ssf: ssf, dff: dff }; Y.hasField = !!hasField;
+    var tot = vu + vug + vs + ve || 1; Y.vc = { vu: vu, vug: vug, vs: vs, ve: ve, total: tot, icc: vu / tot, iccf: vs / tot, icug: vug / tot }; Y.kh = kh; Y.mh = mh;
+    Y.tests = {};
+    if (gs.length === 2) {
+      var pick = function (arr, g, f) { return arr.filter(function (x) { return x.g === g; }).map(f); };
+      var A = pick(rows, gs[0], function (r) { return r.y; }), B = pick(rows, gs[1], function (r) { return r.y; });
+      if (N > cells.length && A.length > 1 && B.length > 1) Y.tests.row = welch(A, B);
+      if (hasField && fields.length > cells.length) Y.tests.field = welch(pick(fields, gs[0], function (f) { return f.m; }), pick(fields, gs[1], function (f) { return f.m; }));
+      if (Y.layout === "between") { var a = pick(cells, gs[0], function (c) { return c.m; }), b = pick(cells, gs[1], function (c) { return c.m; }); if (a.length > 1 && b.length > 1) { Y.tests.unit = welch(a, b); var pm = function (c) { return c.m; }, pe = function (c) { return c.e; }; Y.perm = perm(pick(pc, gs[0], pm), pick(pc, gs[1], pm), pick(pc, gs[0], pe), pick(pc, gs[1], pe)); } }
+      else if (Y.diffs.length > 1) { Y.tests.unit = pairedT(Y.diffs); Y.perm = signflip(dp, de); }
+    }
+    return Y;
+  }
+  function choose(n, k) { var r = 1; for (var i = 1; i <= k; i++) r = r * (n - k + i) / i; return Math.round(r); }
+  /* Whether |sum C y| >= |sum c y| for integer coefficients C and c, ties included, as in hierscope.stats.permutation_test:
+     |T| >= |t| is the same as (T - t)(T + t) >= 0, and units with the same coefficient cancel before anything is added.
+     A factor is zero within the rounding error of the units that remain in it (e: size of their values). */
+  function asExtreme(C, c, y, e) {
+    var k = (8 + y.length) * 2.220446049250313e-16, sign = function (q) {
+      var d = 0, s = 0; for (var i = 0; i < y.length; i++) { var w = C[i] + q * c[i]; d += w * y[i]; s += Math.abs(w) * e[i]; }
+      return Math.abs(d) <= k * s ? 0 : d > 0 ? 1 : -1; };
+    return sign(-1) * sign(1) >= 0;
+  }
+  function perm(a, b, ea, eb) {
+    var y = a.concat(b), e = ea.concat(eb), n = a.length, N = y.length, tot = choose(N, n); if (tot > 20000) return null;
+    var C = y.map(function () { return -n; }), obs = y.map(function (_, i) { return i < n ? N - n : -n; }), c = 0, k = 0;
+    (function rec(i, left) { if (left === 0) { k++; if (asExtreme(C, obs, y, e)) c++; return; } if (N - i < left) return; C[i] = N - n; rec(i + 1, left - 1); C[i] = -n; rec(i + 1, left); })(0, n);
+    return { p: c / k, min: (a.length === b.length ? 2 : 1) / tot };
+  }
+  function signflip(d, e) {
+    var n = d.length; if (n > 15) return null;
+    var c = 0, M = 1 << n, one = d.map(function () { return 1; });
+    for (var i = 0; i < M; i++) if (asExtreme(one.map(function (_, j) { return i >> j & 1 ? -1 : 1; }), one, d, e)) c++;
+    return { p: c / M, min: 2 / M };
+  }
+  /* p-value that a reported statistic would have had with the correct reference (balanced design) */
+  function recal(kind, p, d) {
+    if (kind === "wald") { var nu = 2 * d.n - 2, z = Q.zFromP(p); return Q.tTwo(z * Math.sqrt(nu / (2 * d.n)), nu); }
+    var ve = 1 - d.vu - d.vs, F = ve + d.m * d.vs, L = F + d.m * d.f * d.vu, t = [[L, 2 * d.n - 2], [F, 2 * d.n * (d.f - 1)]];
+    if (kind === "row") t.push([ve, 2 * d.n * d.f * (d.m - 1)]);
+    t = t.filter(function (x) { return x[1] > 0; }); var df = t.reduce(function (a, x) { return a + x[1]; }, 0), tc = Q.tCrit(df, p);
+    return root.FPR.imhof([L].concat(t.map(function (x) { return -tc * tc * x[0] / df; })), [1].concat(t.map(function (x) { return x[1]; })));
+  }
+  Object.assign(root.FPR, { power: power, powerUnit: powerUnit, needN: needN, analyse: analyse, recal: recal });
+})(typeof window !== "undefined" ? window : globalThis);
+/* ---- v3 additions (2 December 2026): Mann-Whitney on rows, prediction intervals from generalized pivotal quantities,
+   rank test. Same formulas as hierscope.fpr (Python); validation in benchmarks/fpr_validation. ---- */
+(function (root) {
+  "use strict";
+  var Q = root.FPR._;
+  function mean(a) { return a.reduce(function (x, y) { return x + y; }, 0) / a.length; }
+  function ssq(a) { var m = mean(a); return a.reduce(function (s, x) { return s + (x - m) * (x - m); }, 0); }
+  /* Mann-Whitney test on all rows, groups between units, balanced: n units per group, f images per unit, m rows per image.
+     Variance of U under the nested normal model from the arcsine formula; the test is referred to the normal distribution. */
+  function mannWhitney(d, alpha) {
+    var r = d.n * d.f * d.m, iu = d.vu, is = d.vs, cl = [[1 / r, 1], [(d.m - 1) / r, iu + is], [(d.f - 1) * d.m / r, iu], [(d.n - 1) * d.f * d.m / r, 0]], V = 0;
+    cl.forEach(function (a) { cl.forEach(function (b) { V += a[0] * b[0] * Math.asin(Math.min((a[1] + b[1]) / 2, 1)) / (2 * Math.PI); }); });
+    var W = ((2 * r + 1) / (12 * r * r)) / V, z = Q.zFromP(alpha === undefined ? 0.05 : alpha);
+    return Q.erfc(z * Math.sqrt(W) / Math.SQRT2);
+  }
+  /* seeded random numbers (mulberry32), normal and chi-square draws (Marsaglia and Tsang) */
+  function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function normal(u) { var x = u(), y = u(); return Math.sqrt(-2 * Math.log(x || 1e-300)) * Math.cos(2 * Math.PI * y); }
+  function gamma(k, u) {
+    if (k < 1) return gamma(k + 1, u) * Math.pow(u() || 1e-300, 1 / k);
+    var d = k - 1 / 3, c = 1 / Math.sqrt(9 * d);
+    for (;;) { var x = normal(u), v = 1 + c * x; if (v <= 0) continue; v = v * v * v; var w = u(); if (w < 1 - 0.0331 * x * x * x * x || Math.log(w) < 0.5 * x * x + d * (1 - v + Math.log(v))) return d * v; }
+  }
+  function chi2(df, u) { return 2 * gamma(df / 2, u); }
+  /* variance components of an analysed table, point estimate ("est") or generalized pivotal draw, as hierscope.fpr._draws */
+  function components(Y, draw) {
+    var S = Y.ss, c = draw ? function (df) { return chi2(df, draw); } : function (df) { return df; };
+    var ve = S.dfe ? S.sse / c(S.dfe) : 0, vs = S.dff ? Math.max(S.ssf / c(S.dff) - ve / Y.mh, 0) : 0, q = (vs + ve / Y.mh) / Y.kh, vu, vug = 0;
+    if (Y.layout === "between") {
+      var ss = 0, k = 0; Y.groups.forEach(function (g) { var a = Y.cells.filter(function (x) { return x.g === g; }).map(function (x) { return x.m; }); if (a.length > 1) { ss += ssq(a); k += a.length - 1; } });
+      vu = k ? Math.max(ss / c(k) - q, 0) : 0;
+    } else {
+      var kk = Y.diffs.length - 1; if (kk < 1) return null;
+      vug = Math.max(ssq(Y.diffs) / c(kk) / 2 - q, 0); vu = Math.max(ssq(Y.avgs) / c(kk) - (vug + q) / 2, 0);
+    }
+    var tot = vu + vug + vs + ve; if (!(tot > 0)) return null;
+    return { vu: vu / tot, vug: vug / tot, vs: vs / tot };
+  }
+  /* inverse standard normal distribution function (Acklam's rational approximation, one Halley step) */
+  function qnorm(p) {
+    var a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.3577518672690, -30.66479806614716, 2.506628277459239],
+      b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572],
+      c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783],
+      d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416], q, r, x;
+    if (p < 0.02425) { q = Math.sqrt(-2 * Math.log(p)); x = (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+    else if (p > 1 - 0.02425) { q = Math.sqrt(-2 * Math.log(1 - p)); x = -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+    else { q = p - 0.5; r = q * q; x = (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1); }
+    var e = 0.5 * Q.erfc(-x / Math.SQRT2) - p, u = e * Math.sqrt(2 * Math.PI) * Math.exp(x * x / 2);
+    return x - u / (1 + x * u / 2);
+  }
+  /* rank-normal (van der Waerden) scores of all rows pooled: z = qnorm(rank / (N + 1)), average ranks for ties.
+     Scores depend on the order of the values only, so any strictly increasing transformation leaves them unchanged. */
+  function rankNormal(ys) {
+    var N = ys.length, o = ys.map(function (v, i) { return i; }).sort(function (i, j) { return ys[i] - ys[j]; }), z = new Array(N);
+    for (var i = 0; i < N;) { var j = i; while (j + 1 < N && ys[o[j + 1]] === ys[o[i]]) j++; var s = qnorm(((i + j) / 2 + 1) / (N + 1)); for (var k = i; k <= j; k++) z[o[k]] = s; i = j + 1; }
+    return z;
+  }
+  /* the analysed table with each row value replaced by its rank-normal score; used for the Mann-Whitney prediction,
+     whose intraclass correlations are on the latent normal scale (supplement S23) */
+  function rankTable(Y) {
+    var rows = []; Y.fields.forEach(function (f) { f.v.forEach(function (r) { rows.push(r); }); });
+    var z = rankNormal(rows.map(function (r) { return r.y; }));
+    return root.FPR.analyse(rows.map(function (r, i) { return { y: z[i], g: r.g, u: r.u, s: r.s }; }), Y.hasField);
+  }
+  /* ---- v4 (4 December 2026): exact predictions for the actual (unbalanced) design when the groups vary between units,
+     as hierscope.fpr.fpr_ttest and fpr_mann_whitney. Under the null a Welch t-test rejects when (a'y)^2 > t^2 y'Qy, i.e. when
+     sum lambda_i chi2_1 > 0 over the eigenvalues of (aa' - t^2 Q) V. Q is positive semi-definite, so exactly one eigenvalue, lp, is
+     positive, and with W = sum |lambda_j| chi2 of the others, the rate is P(lp Z^2 > W) = (2/pi) int_0^{pi/2} E exp(-W / (2 lp sin^2 th)) dth
+     (Craig's formula), whose integrand prod_j (1 + s |lambda_j|)^(-df_j/2), s = 1 / (lp sin^2 th), is smooth and does not oscillate.
+     The product is det(I - s (aa' - t^2 Q) V) / (1 - s lp); aa' - t^2 Q is diagonal plus rank 2 and V diagonal plus one rank-one term
+     per unit, so the determinant follows from the matrix determinant lemma in O(number of fields), without forming any matrix. ---- */
+  function prepBetween(Y) {
+    var gi = {}; Y.groups.forEach(function (g, i) { gi[g] = i; });
+    var uid = {}, units = [], key = {}, el = [];
+    Y.fields.forEach(function (f) {
+      if (!(f.u in uid)) { uid[f.u] = units.length; units.push({ g: gi[f.g], ms: [] }); }
+      var j = uid[f.u]; units[j].ms.push(f.n);
+      var k = j + "\u0001" + f.n; /* fields of one unit with the same number of rows are exchangeable: merged with a multiplicity */
+      if (k in key) el[key[k]].c++; else { key[k] = el.length; el.push({ u: j, g: gi[f.g], m: f.n, c: 1 }); }
+    });
+    return { el: el, units: units, anyRep: Y.fields.some(function (f) { return f.n > 1; }) };
+  }
+  var GL = {};
+  function gaussLegendre(n) {  /* nodes and weights on (0, 1) */
+    if (GL[n]) return GL[n];
+    var x = new Float64Array(n), w = new Float64Array(n);
+    for (var i = 0; i < n; i++) {
+      var z = Math.cos(Math.PI * (i + 0.75) / (n + 0.5)), pp = 0;
+      for (var it = 0; it < 100; it++) {
+        var p1 = 1, p2 = 0;
+        for (var j = 1; j <= n; j++) { var p3 = p2; p2 = p1; p1 = ((2 * j - 1) * z * p2 - (j - 1) * p3) / j; }
+        pp = n * (z * p1 - p2) / (z * z - 1); var dz = p1 / pp; z -= dz; if (Math.abs(dz) < 1e-15) break;
+      }
+      x[i] = (1 - z) / 2; w[i] = 1 / ((1 - z * z) * pp * pp);
+    }
+    return (GL[n] = { x: x, w: w });
+  }
+  /* rate of Welch's t-test on rows ("row"), on field means ("field") or on unit means of field means ("unit"); shares vu, vs.
+     nNodes: Gauss-Legendre nodes (default 64) */
+  function exactRate(S, level, vu, vs, alpha, nNodes) {
+    var ve = Math.max(1 - vu - vs, 1e-12), E = [], nU = S.units.length, vZ = 0;
+    if (level === "unit") S.units.forEach(function (x, j) { var s = 0; x.ms.forEach(function (m) { s += vs + ve / m; }); E.push({ u: j, g: x.g, w: 1, c: 1, dv: vu + s / (x.ms.length * x.ms.length) }); });
+    else { vZ = vu; S.el.forEach(function (x) { E.push({ u: x.u, g: x.g, w: level === "row" ? x.m : 1, c: x.c, dv: vs + ve / x.m, m: x.m }); }); }
+    var W = [0, 0], K = [0, 0], cg = [0, 0], sV = [0, 0], sDv = [0, 0], T = new Float64Array(nU), cnt = new Float64Array(nU), j, g;
+    E.forEach(function (x) { W[x.g] += x.c * x.w; K[x.g] += x.c; sV[x.g] += x.c * (level === "row" ? x.m : 1) * (x.dv + vZ); sDv[x.g] += x.c * (level === "row" ? x.m * x.m : 1) * x.dv; T[x.u] += x.c * x.w; cnt[x.u] += x.c; });
+    for (g = 0; g < 2; g++) { var nn = level === "row" ? W[g] : K[g]; if (nn < 2) return NaN; cg[g] = 1 / ((nn - 1) * nn); }
+    var sq = [0, 0]; for (j = 0; j < nU; j++) { var t = level === "row" ? T[j] : cnt[j]; sq[S.units[j].g] += t * t; }
+    var ev = [0, 1].map(function (g) {  /* Welch-Satterthwaite terms, as fpr_ttest */
+      if (level === "row") { var N = W[g]; return [(sV[g] - (sDv[g] + vZ * sq[g]) / N + ve * (N - K[g])) * cg[g], N - 1]; }
+      return [cg[g] * (sV[g] - (sDv[g] + vZ * sq[g]) / K[g]), K[g] - 1];
+    });
+    var df = Math.pow(ev[0][0] + ev[1][0], 2) / (ev[0][0] * ev[0][0] / ev[0][1] + ev[1][0] * ev[1][0] / ev[1][1]), tc = Q.tCrit(df, alpha), t2 = tc * tc;
+    var al = [1 / W[0], -1 / W[1]], Bm = [[al[0] * al[0] + t2 * cg[0] / W[0], al[0] * al[1]], [al[1] * al[0], al[1] * al[1] + t2 * cg[1] / W[1]]];
+    var d = E.map(function (x) { return -t2 * cg[x.g] * x.w; }), xs = E.map(function (x, i) { return d[i] * x.dv; });
+    var ext = level === "row" ? [0, 1].map(function (g) { return [t2 * ve * cg[g], W[g] - K[g]]; }).filter(function (q) { return q[1] > 0; }) : [];  /* |lambda|, df */
+    var aVa = 0, au = new Float64Array(nU); E.forEach(function (x) { var a = al[x.g] * x.w; aVa += x.c * a * a * x.dv; au[x.u] += x.c * a; });
+    for (j = 0; j < nU; j++) aVa += vZ * au[j] * au[j];
+    var A = new Float64Array(nU), G = new Float64Array(nU), H = new Float64Array(nU);
+    /* log|det(I - s M V)| and the sign of det(I - s M V) (the sign of the 2 x 2 factor: all other factors are positive) */
+    function logdet(s) {
+      var ld = 0, J = [0, 0], i; A.fill(0); G.fill(0); H.fill(0);
+      for (i = 0; i < E.length; i++) {
+        var x = E[i], e = 1 - s * xs[i], c = x.c; ld += c * Math.log(e);
+        if (vZ > 0) { A[x.u] += c * d[i] / e; G[x.u] += c * x.w / e; H[x.u] += c * x.w * x.dv * d[i] / e; }
+        J[x.g] += c * x.w * x.w * x.dv / e;
+      }
+      var Y = [J[0], J[1]], C = [[1, 0], [0, 1]];
+      if (vZ > 0) for (j = 0; j < nU; j++) {
+        var gu = S.units[j].g, md = 1 - s * vZ * A[j], X = H[j] + T[j] * vZ * A[j]; ld += Math.log(md);
+        Y[gu] += vZ * T[j] * G[j];
+        for (var r = 0; r < 2; r++) C[r][gu] -= s * s * vZ * Bm[r][gu] * X * G[j] / md;
+      }
+      for (r = 0; r < 2; r++) for (var h = 0; h < 2; h++) C[r][h] -= s * Bm[r][h] * Y[h];
+      var d2 = C[0][0] * C[1][1] - C[0][1] * C[1][0];
+      return { ld: ld + Math.log(Math.abs(d2)), neg: d2 < 0 };
+    }
+    /* the positive eigenvalue: det(I - s M V) changes sign at s = 1 / lp, and lp <= a'Va */
+    var lo = 1 / aVa, hi = lo, k;
+    for (k = 0; k < 400 && !logdet(hi).neg; k++) hi *= 2;
+    if (k === 400) return 0;
+    for (k = 0; k < 200 && hi / lo - 1 > 1e-15; k++) { var mid = Math.sqrt(lo * hi); if (logdet(mid).neg) hi = mid; else lo = mid; }
+    var lp = 2 / (lo + hi), GLn = gaussLegendre(nNodes || 64), sum = 0;
+    for (k = 0; k < GLn.x.length; k++) {
+      var th = GLn.x[k] * Math.PI / 2, sn = Math.sin(th), cs = Math.cos(th), s = 1 / (lp * sn * sn);
+      var lg = logdet(s).ld - Math.log(cs * cs / (sn * sn));                 /* log prod_j (1 + s |lambda_j|); s lp - 1 = cot^2 */
+      ext.forEach(function (q) { lg += q[1] * Math.log1p(s * q[0]); });
+      sum += GLn.w[k] * Math.exp(-0.5 * lg);
+    }
+    return Math.min(1, Math.max(0, sum));   /* (2/pi) int_0^{pi/2} = mean over (0, 1) */
+  }
+  /* Mann-Whitney on rows with the actual numbers of fields and rows (hierscope.fpr.fpr_mann_whitney); icc shares iu, is */
+  function mwExact(S, iu, is, alpha) {
+    var cnt = [0, 1].map(function (g) {
+      var tot = 0, ss = 0, sm2 = 0, su = 0;
+      S.units.forEach(function (x) { if (x.g !== g) return; var t = 0; x.ms.forEach(function (m) { tot += m; ss += m * (m - 1); sm2 += m * m; t += m; }); su += t * t; });
+      return [[tot, ss, su - sm2, tot * tot - tot - ss - (su - sm2)], tot];
+    });
+    var r = [1, iu + is, iu, 0], V = 0;
+    for (var i = 0; i < 4; i++) for (var j = 0; j < 4; j++) V += cnt[0][0][i] * cnt[1][0][j] * Math.asin(Math.min((r[i] + r[j]) / 2, 1));
+    V /= 2 * Math.PI * Math.pow(cnt[0][1] * cnt[1][1], 2);
+    var na = cnt[0][1], nb = cnt[1][1], Wt = (na + nb + 1) / (12 * na * nb) / V;
+    return Q.erfc(Q.zFromP(alpha) * Math.sqrt(Wt) / Math.SQRT2);
+  }
+  /* predicted error rates of an analysed table with a 90% uncertainty interval of the model-based rate. Groups between units: exact for the actual
+     numbers of fields per unit and rows per field. Groups within units: balanced approximation (typical numbers).
+     t-tests and mixed models use variance shares on the analysis scale; Mann-Whitney uses shares of the rank-normal scores. */
+  function predictTable(Y, opts) {
+    opts = opts || {}; var B = opts.B || 200, alpha = 0.05, u = rng(opts.seed || 1), nper = Y.layout === "within" ? Y.diffs.length : Math.max(2, Math.round(Y.cells.length / 2));
+    /* the Mann-Whitney expression assumes no ties (as hierscope.fpr.predict_error_rates): not given when more than 5% of the
+       values are tied, i.e. equal to at least one other value (0/1 outcomes, small counts, coarse rounding) */
+    var allY = []; (Y.fields || []).forEach(function (fl) { fl.v.forEach(function (r) { allY.push(r.y); }); });
+    var cnt = new Map(); allY.forEach(function (v) { cnt.set(v, (cnt.get(v) || 0) + 1); });
+    var nTied = 0; cnt.forEach(function (c) { if (c > 1) nTied += c; });
+    var tiedShare = allY.length ? nTied / allY.length : 0, mwTied = tiedShare > 0.05;
+    var uR = rng((opts.seed || 1) + 7919), f = Math.max(1, Math.round(Y.kh)), m = Math.max(1, Math.round(Y.mh)), Yr = Y.layout === "between" && Y.N > Y.cells.length && !mwTied ? rankTable(Y) : null;
+    var EX = Y.layout === "between" && !Y.mixed ? prepBetween(Y) : null;
+    function design(cmp) { return { layout: Y.layout, n: nper, f: f, m: m, vu: cmp.vu, vs: cmp.vs, vug: cmp.vug }; }
+    function rates(cmp, cmpR, grid) {
+      var out = {};
+      if (EX) {
+        if (EX.anyRep) out.row = exactRate(EX, "row", cmp.vu, cmp.vs, alpha, grid);
+        if (Y.hasField) out.field = exactRate(EX, "field", cmp.vu, cmp.vs, alpha, grid);
+        out.unit = exactRate(EX, "unit", cmp.vu, cmp.vs, alpha, grid);
+        if (Yr) out.mw = cmpR ? mwExact(EX, cmpR.vu, cmpR.vs, alpha) : NaN;
+        return out;
+      }
+      root.FPR.gaussian(design(cmp), alpha, grid).forEach(function (x) { out[x[0]] = x[1]; });
+      if (Yr) out.mw = cmpR ? mannWhitney(design(cmpR), alpha) : NaN;
+      return out;
+    }
+    var est = components(Y, null); if (!est) return null;
+    var estR = Yr ? components(Yr, null) : null;
+    var point = rates(est, estR), keys = Object.keys(point), draws = keys.map(function () { return []; });
+    for (var b = 0; b < B; b++) {
+      var cmp = components(Y, u), cmpR = Yr ? components(Yr, uR) : null; if (!cmp) continue;
+      var r = rates(cmp, cmpR, EX ? 32 : 4000); keys.forEach(function (k, i) { if (isFinite(r[k])) draws[i].push(r[k]); });
+    }
+    var res = {}; keys.forEach(function (k, i) { var s = draws[i].sort(function (a, b) { return a - b; }), q = function (p) { return s.length ? s[Math.min(s.length - 1, Math.max(0, Math.round(p * (s.length - 1))))] : NaN; }; res[k] = { fpr: point[k], lo: q(0.05), hi: q(0.95) }; });
+    res._est = est; res._estRank = estR; res._design = { n: nper, f: f, m: m }; res._exact = !!EX;
+    res._mwNote = mwTied && Y.layout === "between" ? "Mann–Whitney: predicted error not shown, " + Math.round(100 * tiedShare) + "% of the values are tied (the prediction assumes no ties, e.g. not for 0/1 values or small counts)." : null;
+    return res;
+  }
+  /* Mann-Whitney test with normal approximation and tie correction */
+  function mwTest(a, b) {
+    var x = a.map(function (v) { return [v, 0]; }).concat(b.map(function (v) { return [v, 1]; })).sort(function (p, q) { return p[0] - q[0]; }), N = x.length, rk = new Array(N), tie = 0;
+    for (var i = 0; i < N;) { var j = i; while (j + 1 < N && x[j + 1][0] === x[i][0]) j++; var r = (i + j) / 2 + 1, t = j - i + 1; tie += t * t * t - t; for (var k = i; k <= j; k++) rk[k] = r; i = j + 1; }
+    var n1 = a.length, n2 = b.length, R1 = 0; x.forEach(function (p, i) { if (p[1] === 0) R1 += rk[i]; });
+    var U = R1 - n1 * (n1 + 1) / 2, mu = n1 * n2 / 2, sd = Math.sqrt(n1 * n2 / 12 * ((N + 1) - tie / (N * (N - 1)))), z = sd > 0 ? (U - mu) / sd : 0;
+    return { U: U, z: z, p: Q.erfc(Math.abs(z) / Math.SQRT2) };
+  }
+  function unitPrimary(kind, within, n, exposure) {
+    return !!exposure || ((kind === "count" || kind === "binary") && n <= 8) ||
+      (within && n < 4 && kind !== "count" && kind !== "binary");
+  }
+  // 0/1 outcomes simulated in the calibration study, as hierscope.stats.checked
+  function binaryChecked(kind, within, n) { return kind === "binary" && !within && n >= 3 && n <= 11; }
+  function recommendationScope(kind, within, n, groups, exposure) {
+    var reasons = [];
+    if (groups > 2) return {status: "outside validated scope", reasons: ["more than two groups"]};
+    if (binaryChecked(kind, within, n)) reasons.push("binary outcomes: checked only in the calibration study (3-11 units per group), where the predicted rates did not meet all criteria");
+    else if (kind === "binary" || kind === "proportion") reasons.push(kind + " outcomes were not calibrated by simulation");
+    if (kind === "count" && n >= 9 && n <= 11) reasons.push("9-11 units: between-within calibration incomplete; observed rates up to 8.0%");
+    if (kind === "count" && within && n > 8) reasons.push("within-unit counts above eight units were not simulated");
+    if (exposure) reasons.push("exposure-adjusted unit-level rate inference was not simulated");
+    if (n < 3) reasons.push("fewer than three units: outside simulated designs");
+    return {status: reasons.length ? "extrapolated" : "validated", reasons: reasons};
+  }
+  function exposureRate(count, exposure) {
+    if (!Number.isFinite(exposure) || exposure <= 0) throw new Error("Exposure must be finite and positive for every count");
+    return count / exposure;
+  }
+  function verdict(x) {
+    return x > .1 ? ["bad", "predicted rate > 10% (model-based)"] : x > .065 ?
+      ["warn", "predicted rate > 6.5% (model-based)"] : ["ok", "predicted rate <= 6.5% (model-based)"];
+  }
+  // Measured accuracy with estimated components (calibration study): the same table and text as hierscope.calibration;
+  // generated and checked by benchmarks/gd2_calibration/make_calibration_table.py.
+  var MEASURED = {"continuous": {"between": {"Mann-Whitney on rows": {"3": [-5.5, 10.7, 92], "4": [-4.2, 9.0, 91], "6": [-3.0, 7.6, 91], "8": [-2.1, 6.4, 90]}, "t-test on rows": {"3": [-4.8, 11.0, 91], "4": [-3.3, 9.1, 90], "6": [-2.4, 7.7, 90], "8": [-1.6, 6.6, 89]}, "t-test on subunit means": {"3": [-1.6, 7.2, 89], "4": [-1.4, 5.8, 89], "6": [-0.7, 4.7, 90], "8": [-0.5, 3.8, 89]}, "t-test on units": {"3": [1.5, 1.5, 0], "4": [0.9, 0.9, 0], "6": [0.5, 0.5, 4], "8": [0.1, 0.1, 27]}}, "within": {"LMM without unit x group": {"3": [-3.8, 9.6, 90], "4": [-2.0, 8.1, 91], "6": [-1.7, 6.5, 90], "8": [-1.2, 5.2, 90]}, "paired t-test on units": {"3": [-0.2, 0.2, 0], "4": [0.0, 0.3, 0], "6": [0.1, 0.1, 0], "8": [0.1, 0.1, 0]}, "t-test on rows": {"3": [-5.6, 14.2, 93], "4": [-4.0, 12.6, 93], "6": [-3.4, 10.3, 91], "8": [-2.4, 8.6, 92]}, "t-test on subunit means": {"3": [0.8, 6.7, 92], "4": [0.8, 6.0, 91], "6": [1.0, 4.8, 89], "8": [0.8, 4.1, 90]}}}, "binary": {"between": {"t-test on rows": {"3": [-3.8, 11.7, 90], "4": [-3.3, 9.7, 89], "6": [-2.0, 7.6, 88], "8": [-1.8, 6.5, 89], "9": [-1.6, 6.1, 89], "10": [-1.3, 5.8, 89], "11": [-0.8, 5.4, 88]}, "t-test on subunit means": {"3": [-2.5, 6.9, 90], "4": [-2.1, 5.5, 89], "6": [-1.3, 4.1, 89], "8": [-1.1, 3.5, 89], "9": [-1.2, 3.2, 88], "10": [-0.7, 3.0, 90], "11": [-0.8, 2.8, 88]}, "t-test on units": {"3": [1.3, 1.3, 0], "4": [0.9, 0.9, 0], "6": [0.5, 0.5, 0], "8": [0.2, 0.2, 0], "9": [0.1, 0.1, 0], "10": [0.2, 0.3, 0], "11": [0.2, 0.2, 0]}}}, "count": {"between": {"t-test on subunit means": {"9": [-0.6, 4.1, 89], "10": [-0.6, 3.8, 88], "11": [-0.3, 3.7, 87]}, "t-test on units": {"9": [0.1, 0.3, 0], "10": [0.1, 0.3, 0], "11": [0.1, 0.2, 0]}}}};
+  var CAL_LABEL = {continuous: "continuous outcomes", binary: "0/1 outcomes", count: "counts", proportion: "proportions"};
+  function measuredAccuracy(analysis, n, layout, kind, exposure) {
+    var known = Object.keys(MEASURED).some(function (k) { return Object.keys(MEASURED[k]).some(function (l) { return analysis in MEASURED[k][l]; }); });
+    if (n === null || n === undefined || !known) return null;
+    kind = kind === "positive_skewed" ? "continuous" : kind || "continuous";
+    var label = (CAL_LABEL[kind] || kind) + ", groups " + layout + " units",
+      tab = exposure ? null : ((MEASURED[kind] || {})[layout] || {})[analysis];
+    if (!tab) return "not in the calibration study (" + (exposure ? "exposure rates, groups " + layout + " units" : label) + ")";
+    var ks = Object.keys(tab).map(Number), lo = Math.min.apply(null, ks), per = layout === "between" ? "units per group" : "units";
+    if (n < lo) return "not calibrated below " + lo + " " + per + " (" + label + ")";
+    var k = Math.max.apply(null, ks.filter(function (m) { return m <= n; })), dev = tab[k][0], mae = tab[k][1].toFixed(1),
+      where = label + ", " + k + " " + per + (n === k ? "" : ", the nearest simulated number below " + n);
+    if (Math.abs(dev) < 0.5) return "calibration study: within 0.5 points on average (mean absolute error " + mae + "; " + where + ")";
+    return "calibration study: " + Math.abs(dev).toFixed(1) + " points " + (dev < 0 ? "too low" : "too high") +
+      " on average (mean absolute error " + mae + "; " + where + ")" + (tab[k][2] >= 80 ? "; rely on the 90% interval" : "");
+  }
+  Object.assign(root.FPR, {measuredAccuracy: measuredAccuracy, binaryChecked: binaryChecked, _MEASURED: MEASURED});
+  Object.assign(root.FPR, {unitPrimary: unitPrimary, recommendationScope: recommendationScope, exposureRate: exposureRate, verdict: verdict});
+  Object.assign(root.FPR, { mannWhitney: mannWhitney, predictTable: predictTable, mwTest: mwTest, _components: components, _rng: rng, _chi2: chi2, _qnorm: qnorm, _rankNormal: rankNormal,
+    _prepBetween: prepBetween, _exactRate: exactRate, _mwExact: mwExact });
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>(function(){
+"use strict";
+var VERSION="0.1.9",$=function(id){return document.getElementById(id)},F=window.FPR;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pct(x){return x>=.0995?Math.round(100*x)+"%":(100*x).toFixed(1)+"%"}
+function pv(p){return p<.0001?"<0.0001":p<.1?p.toFixed(4):p.toFixed(3)}
+function num(x){var a=Math.abs(x);return a>=1000?x.toFixed(0):a>=100?x.toFixed(1):a>=1?x.toFixed(2):x.toFixed(3)}
+function cls(x){return F.verdict(x)}
+/* tabs */
+var tabs=[].slice.call(document.querySelectorAll("[role=tab]"));
+function show(t){tabs.forEach(function(b){var on=b===t;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;$(b.getAttribute("aria-controls")).hidden=!on})}
+tabs.forEach(function(b,i){b.onclick=function(){show(b)};b.onkeydown=function(e){var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){var t=tabs[(i+d+tabs.length)%tabs.length];t.focus();show(t)}}});
+/* line chart */
+function line(el,xs,series,xlab,logx){
+ var W=460,H=270,L=46,R=12,T=10,B=40,mx=Math.max(.1,Math.max.apply(null,series.map(function(s){return Math.max.apply(null,s.y)})));mx=Math.min(1,Math.ceil(mx*10)/10);
+ var X=function(v){var a=logx?Math.log(v):v,b=logx?Math.log(xs[0]):xs[0],c=logx?Math.log(xs[xs.length-1]):xs[xs.length-1];return L+(a-b)/(c-b)*(W-L-R)},Y=function(v){return T+(1-v/mx)*(H-T-B)},o='',st=mx>.5?.2:mx>.2?.1:.05;
+ for(var v=0;v<=mx+1e-9;v+=st)o+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--grid)"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+Math.round(100*v)+'%</text>';
+ var ticks=xs.filter(function(x,i){return logx?[1,2,4,8,16,32,64,128].indexOf(x)>=0||[3,6,12,24,48].indexOf(x)>=0:i%Math.ceil(xs.length/6)===0});
+ ticks.forEach(function(x){o+='<text x="'+X(x)+'" y="'+(H-B+18)+'" text-anchor="middle">'+x+'</text>'});
+ o+='<text x="'+(L+W-R)/2+'" y="'+(H-4)+'" text-anchor="middle">'+xlab+'</text><line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(.05)+'" y2="'+Y(.05)+'" stroke="var(--mut)" stroke-dasharray="4 4"/>';
+ series.forEach(function(s,i){o+='<polyline fill="none" stroke="var(--s'+(i+1)+')" stroke-width="2" stroke-linejoin="round" points="'+xs.map(function(x,j){return X(x).toFixed(1)+","+Y(Math.min(s.y[j],mx)).toFixed(1)}).join(" ")+'"/>'});
+ o+='<line class="x" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--mut)" visibility="hidden"/>';
+ el.innerHTML='<div class="legend">'+series.map(function(s,i){return'<span><i style="background:var(--s'+(i+1)+')"></i>'+s.name+'</span>'}).join("")+'</div><div class="ch"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="False-positive rate by '+xlab+'">'+o+'</svg><div class="tip" hidden></div></div>';
+ var box=el.querySelector(".ch"),tip=el.querySelector(".tip"),cr=el.querySelector(".x");
+ box.onpointermove=function(e){var r=box.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W,k=0;xs.forEach(function(x,i){if(Math.abs(X(x)-px)<Math.abs(X(xs[k])-px))k=i});cr.setAttribute("x1",X(xs[k]));cr.setAttribute("x2",X(xs[k]));cr.setAttribute("visibility","visible");tip.hidden=false;tip.innerHTML="<b>"+xs[k]+" "+xlab+"</b><br>"+series.map(function(s){return s.name+": "+pct(s.y[k])}).join("<br>");var l=X(xs[k])/W*r.width;tip.style.left=Math.max(0,Math.min(l+10,r.width-tip.offsetWidth))+"px";tip.style.top="8px"};
+ box.onpointerleave=function(){tip.hidden=true;cr.setAttribute("visibility","hidden")};
+}
+/* parameters */
+var P={n:["Animals or donors per group","",2,200,1,5],nw:["Animals or donors","each measured in both conditions",2,200,1,6],f:["Images per animal","",1,200,1,6],fw:["Images per animal and condition","",1,200,1,4],m:["Cells per image","",1,5000,1,20],vu:["Between animals","share of total variance (ICC)",0,.95,.01,.2],vs:["Between images","share of total variance",0,.95,.01,.1],vug:["Condition effect between animals","share of total variance",0,.95,.01,.1],mean:["Mean count per image","",.1,1e4,.1,5],su:["SD between animals","log scale",0,3,.05,.3],sf:["SD between images","log scale",0,3,.05,.5]},val={};
+Object.keys(P).forEach(function(k){val[k]=P[k][5]});
+function inputs(ks){return ks.map(function(k){var p=P[k];return'<label class="row"><span>'+p[0]+(p[1]?"<small>"+p[1]+"</small>":"")+'</span><input type="number" name="'+k+'" min="'+p[2]+'" max="'+p[3]+'" step="'+(p[4]===1?1:"any")+'" value="'+val[k]+'"></label>'}).join("")}
+function read(form,ks){var v={},bad="";ks.forEach(function(k){var x=parseFloat(form.elements[k].value),p=P[k];if(!isFinite(x)||x<p[2]||x>p[3]||(p[4]===1&&x%1))bad=bad||p[0]+": enter "+(p[4]===1?"a whole number":"a number")+" from "+p[2]+" to "+p[3]+".";else v[k]=val[k]=x});if(!bad&&"vu"in v&&v.vu+v.vs+(v.vug||0)>=.999)bad="The shares of variance must add up to less than 1; the rest is the variation between cells.";return{v:v,bad:bad}}
+var NAMES={mw:"Mann–Whitney test on all cells",row:"t-test on all cells",field:"t-test on image means",unit:"t-test on animal means",paired:"Paired t-test on animal means",lmm:"Mixed model without (1 | animal : condition)",w1:"Poisson GLMM (1 | animal), Wald",w2:"Poisson GLMM (1 | animal) + (1 | image), Wald",b1:"Poisson GLMM (1 | animal), between-within",b2:"Poisson GLMM (1 | animal) + (1 | image), between-within"};
+/* plan */
+var pf=$("plan"),KS={between:[["n","f","m"],["vu","vs"]],within:[["nw","fw","m"],["vu","vs","vug"]],counts:[["n","f"],["mean","su","sf"]]};
+function rates(k,v){if(k==="counts")return F.counts(v,.05);var d=k==="between"?{layout:k,n:v.n,f:v.f,m:v.m,vu:v.vu,vs:v.vs}:{layout:k,n:v.nw,f:v.fw,m:v.m,vu:v.vu,vs:v.vs,vug:v.vug};var r=F.gaussian(d,.05);if(k==="between")r.splice(1,0,["mw",F.mannWhitney(d,.05)]);return k==="within"&&v.fw===1?r.filter(function(x){return x[0]!=="lmm"}):r}
+function pdraw(){var k=pf.elements.k.value;$("pd").innerHTML=inputs(KS[k][0]);$("pv").innerHTML=inputs(KS[k][1]);$("pe").hidden=k==="counts";$("powp").hidden=k==="counts"}
+function plan(){
+ var k=pf.elements.k.value,q=read(pf,KS[k][0].concat(KS[k][1])),eff=parseFloat(pf.elements.eff.value),pw=parseFloat(pf.elements.pow.value);
+ if(!q.bad&&k!=="counts"&&!(eff>0&&eff<=10&&pw>=.1&&pw<=.99))q.bad="Enter a difference from 0.05 to 10 and a power from 0.1 to 0.99.";
+ $("perr").textContent=q.bad;if(q.bad){clearTimeout(plan.t);["ptab","psay","c1","c2","pows"].forEach(function(i){$(i).innerHTML=""});return}
+ var v=q.v,r=rates(k,v);
+ $("ptab").innerHTML="<table><thead><tr><th>Analysis</th><th class='n'>Wrong in</th><th>Verdict</th></tr></thead><tbody>"+r.map(function(x){var c=cls(x[1]);return"<tr><td>"+NAMES[x[0]]+"</td><td class='n'>"+pct(x[1])+"</td><td><span class='tag "+c[0]+"'>"+c[1]+"</span></td></tr>"}).join("")+"</tbody></table>";
+ var w=r.reduce(function(a,b){return b[1]>a[1]?b:a}),use=k==="within"?(v.nw<4?"the paired t-test on animal means (primary below four paired units)":"the paired t-test on animal means, or a mixed model with (1 | animal : condition)"):k==="counts"?"the t-test on animal means of log(1 + count), or a GLMM with a parametric bootstrap":"the t-test on animal means, or a mixed model with (1 | animal) + (1 | image)";
+ $("psay").innerHTML='<p class="say">'+(w[1]>.065?"The "+NAMES[w[0]]+" would be wrong in about <b>"+Math.round(100*w[1])+" of 100</b> experiments without a real difference. Use "+use+".":"With these values, no listed analysis exceeds 6.5%. "+use.charAt(0).toUpperCase()+use.slice(1)+" remain the safest choice.")+"</p>"+(k==="between"?"<p class='mut' style='margin-bottom:0'>For the Mann–Whitney row, the shares of variance refer to rank-normal scores of the cells, not to the raw values; the formula assumes that cells of the same animal and image are correlated as under a normal model.</p>":"");
+ var pscope=F.recommendationScope(k==="counts"?"count":"continuous",k==="within",k==="within"?v.nw:v.n,2,false);
+ $("psay").innerHTML+="<p class='mut'>Scope: "+esc(pscope.status)+". "+esc(pscope.reasons.join("; "))+"</p>";
+ var fk=k==="within"?"fw":"f",nk=k==="within"?"nw":"n",ids=k==="counts"?["w1","b1"]:k==="within"?["row","field","lmm"]:["row","field"];
+ function curve(key,xs){return ids.map(function(id){return{name:NAMES[id].replace("t-test on ","t-test, ").replace("Poisson GLMM (1 | animal), ","GLMM, ").replace("Mixed model without (1 | animal : condition)","mixed model without animal : condition"),y:xs.map(function(x){var o=Object.assign({},v);o[key]=x;var z=(k==="counts"?F.counts(o,.05):F.gaussian(k==="between"?{layout:k,n:o.n,f:o.f,m:o.m,vu:o.vu,vs:o.vs}:{layout:k,n:o.nw,f:o.fw,m:o.m,vu:o.vu,vs:o.vs,vug:o.vug},.05)).find(function(a){return a[0]===id});return z[1]})}})}
+ var xi=[1,2,3,4,6,8,12,16,24,32],xn=[2,3,4,6,8,12,16,24,32];
+ clearTimeout(plan.t);plan.t=setTimeout(function(){line($("c1"),xi,curve(fk,xi),"images per animal",true);line($("c2"),xn,curve(nk,xn),k==="within"?"animals":"animals per group",true)},30);
+ if(k!=="counts"){var d=k==="between"?{layout:k,n:v.n,f:v.f,m:v.m,vu:v.vu,vs:v.vs}:{layout:k,n:v.nw,f:v.fw,m:v.m,vu:v.vu,vs:v.vs,vug:v.vug},now=F.powerUnit(d,eff,.05),rows=[1,2,3,5,10,20].map(function(f){var n=F.needN(Object.assign({},d,{f:f}),eff,pw,.05);return"<tr><td class='n'>"+f+"</td><td class='n'>"+(n||"more than 500")+"</td></tr>"}).join("");
+ $("pows").innerHTML="<p>Your design detects a difference of "+eff+" SD with a power of <b>"+pct(now)+"</b>.</p><div class='scroll'><table style='max-width:430px'><thead><tr><th class='n'>Images per animal"+(k==="within"?" and condition":"")+"</th><th class='n'>"+(k==="within"?"Animals":"Animals per group")+" for "+pct(pw)+" power</th></tr></thead><tbody>"+rows+"</tbody></table></div><p class='mut'>Extra images soon stop helping; animals are what the power depends on. An ICC from a small pilot is imprecise, so repeat the calculation with lower and higher values.</p>"}
+}
+pf.addEventListener("input",function(e){if(e.target.name==="k")pdraw();plan()});pf.addEventListener("submit",function(e){e.preventDefault()});pdraw();plan();
+/* re-read */
+var rf=$("read");
+function rdraw(){$("rd").innerHTML=inputs(rf.elements.k.value==="wald"?["n"]:["n","f","m","vu","vs"])}
+function reread(){
+ var k=rf.elements.k.value,ks=k==="wald"?["n"]:["n","f","m","vu","vs"],q=read(rf,ks),p=parseFloat(rf.elements.p.value);if(!q.bad&&!(p>0&&p<=.9))q.bad="Enter a p-value between 0 and 0.9.";$("rerr").textContent=q.bad;if(q.bad){$("rout").innerHTML="";return}
+ var r=F.recal(k,p,q.v),o='<p class="say">p = '+pv(p)+" becomes <b>p = "+pv(r)+"</b>.</p>";
+ if(k!=="wald"){o+="<div class='scroll'><table style='max-width:430px;margin-top:12px'><thead><tr><th class='n'>ICC of animals</th><th class='n'>Corrected p</th></tr></thead><tbody>"+[.02,.05,.1,.2,.3,.5].filter(function(x){return x+q.v.vs<.99}).map(function(x){return"<tr><td class='n'>"+x+"</td><td class='n'>"+pv(F.recal(k,p,Object.assign({},q.v,{vu:x})))+"</td></tr>"}).join("")+"</tbody></table></div>"}
+ $("rout").innerHTML=o}
+rf.addEventListener("input",function(e){if(e.target.name==="k")rdraw();reread()});rf.addEventListener("submit",function(e){e.preventDefault()});rdraw();reread();
+/* data */
+var df=$("data"),TAB=null,attempted=false,readVersion=0;
+function clearResult(){
+ LAST=null;
+ $("dout").innerHTML="";
+}
+/* labels that mean "no value", as when R or Python reads the table; the exported code uses the same list */
+var MISSING=["","NA","N/A","n/a","#N/A","<NA>","NaN","nan","NULL","null"];
+function has(x){return MISSING.indexOf(x)<0}
+function parse(t){var L=t.replace(/\r/g,"").split("\n").filter(function(x){return x.trim()});if(L.length<3)return null;var s=L[0].indexOf("\t")>=0?"\t":L[0].split(";").length>L[0].split(",").length?";":",";function sp(l){var o=[],c="",q=false;for(var i=0;i<l.length;i++){var h=l[i];if(h==='"'){if(q&&l[i+1]==='"'){c+='"';i++}else q=!q}else if(h===s&&!q){o.push(c.trim());c=""}else c+=h}o.push(c.trim());return o}
+ var H=sp(L[0]),R=L.slice(1).map(sp);R.forEach(function(r){while(r.length<H.length)r.push("")});var ok=R.filter(function(r){return r.length===H.length});return{H:H,R:ok,sep:s,bad:R.length-ok.length}}
+function num2(x){return x===""?NaN:Number(x)}
+function load(t){readVersion++;attempted=false;clearResult();$("txt").value=t;TAB=parse(t);$("derr").textContent=TAB&&TAB.H.length>=3&&TAB.R.length>=2?"":"The table needs a header and at least three columns and two rows.";$("map").hidden=!!$("derr").textContent;if($("map").hidden)return;
+ var H=TAB.H,isnum=H.map(function(_,j){var k=0;TAB.R.forEach(function(r){if(isFinite(num2(r[j])))k++});return k>.9*TAB.R.length}),lv=H.map(function(_,j){return new Set(TAB.R.map(function(r){return r[j]}).filter(has)).size});
+ ["y","g","u","s","exposure"].forEach(function(n){df.elements[n].innerHTML=(n==="s"||n==="exposure"?'<option value="">None</option>':"")+H.map(function(h,j){return'<option value="'+j+'">'+esc(h)+"</option>"}).join("")});
+ function g(re,ok,x){var i=H.findIndex(function(h,j){return re.test(h)&&ok(j)&&x.indexOf(j)<0});return i}
+ var u=g(/(animal|mouse|mice|donor|patient|subject|unit|^id$|^u$)/i,function(){return true},[]),s=g(/(image|field|fov|scan|slice|stack|^s$)/i,function(){return true},[u]),gr=H.findIndex(function(h,j){return lv[j]===2&&j!==u&&j!==s}),y=H.findIndex(function(h,j){return isnum[j]&&lv[j]>2&&[u,s,gr].indexOf(j)<0});
+ df.elements.u.value=u<0?0:u;df.elements.s.value=s<0?"":s;df.elements.g.value=gr<0?0:gr;df.elements.y.value=y<0?0:y;df.elements.exposure.value=""}
+$("txt").addEventListener("input",function(){load(this.value)});
+$("file").onchange=function(){readFile(this.files[0]);this.value=""};
+$("demo").onclick=function(){var s=7,r=function(){s=(s*16807)%2147483647;return s/2147483647},z=function(){return Math.sqrt(-2*Math.log(r()))*Math.cos(6.283185307*r())},o="animal,group,image,area\n";for(var u=0;u<10;u++){var a=z()*9;for(var i=0;i<4;i++){var b=z()*5,m=8+Math.floor(r()*8);for(var k=0;k<m;k++)o+="m"+(u+1)+","+(u<5?"control":"treated")+",i"+(i+1)+","+(60+a+b+z()*14+(u<5?0:6)).toFixed(2)+"\n"}}load(o);TAB.name="example.csv";run()};
+function plot(Y){var W=520,H=320,L=56,B=36,T=10,ys=Y.fields.map(function(f){return f.m}).concat(Y.cells.map(function(c){return c.m})),lo=Math.min.apply(null,ys),hi=Math.max.apply(null,ys),pad=(hi-lo)*.08||1;lo-=pad;hi+=pad;var yy=function(v){return T+(hi-v)/(hi-lo)*(H-T-B)},o="";
+ for(var i=0;i<=4;i++){var v=lo+(hi-lo)*i/4;o+='<line x1="'+L+'" x2="'+(W-8)+'" y1="'+yy(v)+'" y2="'+yy(v)+'" stroke="var(--grid)"/><text x="'+(L-8)+'" y="'+(yy(v)+4)+'" text-anchor="end">'+num(v)+"</text>"}
+ var cx=function(g){return L+(W-L-8)*(Y.groups.indexOf(g)+.5)/Y.groups.length},us=Array.from(new Set(Y.cells.map(function(c){return c.u}))),bw=(W-L-8)/Y.groups.length*.55;
+ var pos=function(c){var l=Y.cells.filter(function(x){return x.g===c.g}).map(function(x){return x.u}),i=l.indexOf(c.u);return cx(c.g)+(l.length<2?0:(i/(l.length-1)-.5)*bw)};
+ if(Y.layout==="within")us.forEach(function(u){var a=Y.cells.filter(function(c){return c.u===u});if(a.length===2)o+='<line x1="'+pos(a[0])+'" y1="'+yy(a[0].m)+'" x2="'+pos(a[1])+'" y2="'+yy(a[1].m)+'" stroke="var(--line)" stroke-width="1.5"/>'});
+ Y.fields.forEach(function(f){if(Y.fields.length>Y.cells.length)o+='<circle cx="'+pos(f)+'" cy="'+yy(f.m)+'" r="3" fill="var(--s1)" opacity=".4"/>'});
+ Y.cells.forEach(function(c){o+='<circle class="u" data-t="'+esc(c.u+", "+c.g+": mean "+num(c.m)+", "+c.k+" image(s), "+c.n+" row(s)")+'" cx="'+pos(c)+'" cy="'+yy(c.m)+'" r="7" fill="var(--s2)" stroke="var(--panel)" stroke-width="2"/>'});
+ Y.groups.forEach(function(g){o+='<text x="'+cx(g)+'" y="'+(H-10)+'" text-anchor="middle">'+esc(g)+"</text>"});
+ return'<div class="legend"><span><i style="background:var(--s2);height:10px;width:10px;border-radius:50%"></i>animal mean</span>'+(Y.fields.length>Y.cells.length?'<span><i style="background:var(--s1);height:7px;width:7px;border-radius:50%"></i>image mean</span>':"")+'</div><div class="ch" id="pl"><svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="Animal means by group">'+o+'</svg><div class="tip" hidden></div></div>'}
+/* ---- recommended analysis (hierscope.stats.recommend, Python): outcome type from the values, then scale and test ---- */
+/* whole numbers are counts unless the column name or their size marks a measurement (e.g. a volume in voxels), as _whole_is_measure in Python */
+function wholeIsMeasure(v,name){name=name||"";if(/count/i.test(name))return false;if(/vol|area|size|length|diam|dist|intens|perim|surface|radius|width|height|depth|voxel|pixel/i.test(name))return true;
+ if(/number|(^|_)n($|_)|(^|_)num($|_)/i.test(name))return false;if(!v.every(function(x){return x>0}))return false;var s=v.slice().sort(function(a,b){return a-b}),k=s.length>>1,med=s.length%2?s[k]:(s[k-1]+s[k])/2;return med>=1000}
+function isWhole(v){return v.every(function(x){return x>=0&&Math.abs(x-Math.round(x))<1e-9})}
+function inferKind(v,name){v=v.filter(isFinite);if(!v.length)return"continuous";if(v.every(function(x){return x===0||x===1}))return"binary";
+ if(isWhole(v)&&!wholeIsMeasure(v,name))return"count";if(v.every(function(x){return x>=0&&x<=1}))return"proportion";
+ if(v.every(function(x){return x>0})){var n=v.length,m=v.reduce(function(a,b){return a+b},0)/n,m2=0,m3=0;v.forEach(function(x){var d=x-m;m2+=d*d;m3+=d*d*d});m2/=n;m3/=n;if(m2>0&&m3/Math.pow(m2,1.5)>1)return"positive_skewed"}
+ return"continuous"}
+var KIND={continuous:{tr:"id",what:"continuous measurements",r:"LMM (1 | animal) + (1 | image)"},positive_skewed:{tr:"log",what:"positive values with a long right tail (skewness above 1)",r:"LMM on log(y), (1 | animal) + (1 | image)"},
+ count:{tr:"log1p",what:"counts (whole numbers from 0)",r:"Poisson GLMM (1 | animal) + (1 | image)"},binary:{tr:"id",what:"0/1 values (presence or absence)",r:"binomial GLMM (1 | animal) + (1 | image)"},
+ proportion:{tr:"id",what:"proportions between 0 and 1",r:"LMM (1 | animal) + (1 | image), or a beta GLMM"}};
+function recNotes(kind,Y,upg){var n=[],w=Y.layout==="within";
+ if(kind==="count"&&upg<=8)n.push("With "+upg+" animals per group, count mixed models report too many false positives with the Wald test and between-within degrees of freedom; the animal-level test is the primary analysis (hierscope paper, Simulation B).");
+ else if(upg<=8&&F.binaryChecked(kind,w,upg))n.push("With "+upg+" animals per group the animal-level test is the primary analysis for 0/1 outcomes. In the calibration study (3–8 animals per group) it rejected in 3.4–5.1% of datasets without a difference.");
+ else if(kind==="binary"&&upg<=8)n.push("Extrapolated, not calibrated by simulation: 0/1 outcomes were not simulated. By analogy with counts, with "+upg+(w?" paired animals":" animals per group")+" the animal-level test is the primary analysis.");
+ else n.push("hierscope with R (napari plugin or Python package) fits the "+KIND[kind].r+(w?" with (1 | animal : condition)":"")+"; this browser app does not fit mixed models, and the animal-level test shown here is valid without them.");
+ if(upg>8&&F.binaryChecked(kind,w,upg))n.push("In the calibration study of 0/1 outcomes (9–11 animals per group), the binomial mixed model with between-within degrees of freedom rejected in 5.6–7.3% of datasets without a difference and the animal-level test in 4.5–5.2%.");
+ else if(kind==="binary"&&upg>8)n.push("Extrapolated, not calibrated by simulation: 0/1 outcomes were not simulated; this recommendation follows the count results by analogy.");
+ if(w&&upg<4&&kind!=="count"&&kind!=="binary")n.push("With fewer than four animals the paired animal-level test kept the 5% level, the mixed model did not quite (up to 8%): report the paired test.");
+ if(upg<4)n.push("Fewer than four animals per group: report the difference with its confidence interval, not only the p-value.");
+ if(kind==="proportion")n.push("Proportions near 0 or 1: check that the animal means are not piled up at a bound.");
+ return n}
+function run(){
+ clearResult();if(!TAB||$("map").hidden)return;attempted=true;var c={};["y","g","u","s","exposure"].forEach(function(k){c[k]=df.elements[k].value});var err="",tr=df.elements.tr.value,REC=null,D=TAB.R.filter(function(r){return has(r[c.g])&&has(r[c.u])&&(c.s===""||has(r[c.s]))});
+ if(tr==="auto"){var raw=D.map(function(r){return num2(r[c.y])}).filter(isFinite),kd=inferKind(raw,TAB.H[c.y]);REC={kind:kd,whole:kd!=="count"&&kd!=="binary"&&raw.length>0&&isWhole(raw)};tr=KIND[kd].tr}
+ if(c.exposure!==""){tr="id";REC={kind:"count",whole:false};}
+ if(new Set([c.y,c.g,c.u,c.s,c.exposure].filter(function(x){return x!==""})).size<[c.y,c.g,c.u,c.s,c.exposure].filter(function(x){return x!==""}).length)err="Choose a different column for each role.";
+ var rows=[];if(!err)D.forEach(function(r){var y=num2(r[c.y]);if(c.exposure!==""&&isFinite(y)){try{y=F.exposureRate(y,num2(r[c.exposure]))}catch(e){err=e.message;return}}if(tr==="log")y=y>0?Math.log(y):NaN;if(tr==="log1p")y=y>=0?Math.log1p(y):NaN;if(isFinite(y))rows.push({y:y,e:Math.abs(y)+(tr==="id"?0:1),g:r[c.g],u:r[c.u],s:c.s===""?"":r[c.s]})});
+ var drop=TAB.R.length+TAB.bad-rows.length;
+ if(!err&&new Set(rows.map(function(r){return r.g})).size!==2)err="Outside validated scope: the group column must have exactly two values; it has "+new Set(rows.map(function(r){return r.g})).size+" after the rows without a usable value on this scale are left out.";
+ $("derr").textContent=err;if(err)return;
+ var Y=F.analyse(rows,c.s!==""),g=Y.groups,vc=Y.vc,T=Y.tests;
+ if(!T.unit){$("derr").textContent="Each group needs at least two animals.";return}
+ var PR=F.predictTable(Y,{B:300,seed:1})||{},fp={};Object.keys(PR).forEach(function(k){if(k.charAt(0)!=="_")fp[k]=PR[k].fpr});
+ if(Y.layout==="between"&&T.row){var ga=rows.filter(function(r){return r.g===g[0]}).map(function(r){return r.y}),gb=rows.filter(function(r){return r.g===g[1]}).map(function(r){return r.y});T.mw=F.mwTest(ga,gb)}
+ if(Y.layout==="within"&&PR.lmm)T.lmm={};
+ var tn=Y.layout==="within"?"Paired t-test on animal means":"t-test on animal means (Welch)",rw=[["row","t-test on all rows"],["mw","Mann–Whitney test on all rows"],["field","t-test on image means"],["lmm","Mixed model without (1 | animal : condition)"],["unit",tn]].filter(function(x){return T[x[0]]});
+ function perr(k){if(k==="unit"&&!PR.unit)return pct(.05);var r=PR[k];return r&&isFinite(r.fpr)?pct(r.fpr)+(isFinite(r.lo)?"<small>90%: "+pct(r.lo)+"–"+pct(r.hi)+"</small>":""):"–"}
+ var tab="<table><thead><tr><th>Analysis</th><th class='n'>Difference ("+esc(g[1])+" − "+esc(g[0])+")</th><th class='n'>95% CI</th><th class='n'>p</th><th class='n'>Predicted error</th><th>Use</th></tr></thead><tbody>"+rw.map(function(x){var t=T[x[0]],e=fp[x[0]],k=isFinite(e)?cls(e):["warn","Not assessed"],hasd=isFinite(t.diff);return"<tr><td>"+x[1]+"</td><td class='n'>"+(hasd?num(t.diff):"–")+"</td><td class='n'>"+(hasd?num(t.lo)+" to "+num(t.hi):"–")+"</td><td class='n'>"+(isFinite(t.p)?pv(t.p):"not run")+"</td><td class='n'>"+perr(x[0])+"</td><td><span class='tag "+k[0]+"'>"+k[1]+"</span></td></tr>"}).join("")+(Y.perm?"<tr><td>Exact "+(Y.layout==="within"?"sign-flip":"permutation")+" test of animals</td><td></td><td></td><td class='n'>"+pv(Y.perm.p)+"</td><td></td><td class='mut'>smallest possible p: "+pv(Y.perm.min)+"</td></tr>":"")+"</tbody></table>";
+ var wr=T.row&&T.row.p<.05&&T.unit.p>=.05,un=T.unit,note=wr?"The row-level and animal-level tests disagree. The row test treats "+Y.N+" dependent rows as independent. The animal-level test is not significant (p = "+pv(un.p)+").":un.p<.05?"With the animals as the unit, the difference is supported (p = "+pv(un.p)+").":"With the animals as the unit, the difference is not supported (p = "+pv(un.p)+"). This does not show that there is none; see the confidence interval.";
+ var sc=c.exposure!==""?" (count/exposure rates)":tr==="id"?"":tr==="log"?" after log transformation":" after log(1 + x) transformation",cnt=Y.layout==="within"?Y.nUnits+" animals ("+Y.diffs.length+" with both conditions)":g.map(function(q){return Y.cells.filter(function(x){return x.g===q}).length+" "+q}).join(" and ")+" animals";
+ var rep="The experimental unit was the animal or donor. The data comprised "+Y.N+" rows"+(c.s!==""?" from "+Y.nFields+" images":"")+" of "+cnt+". The intraclass correlation of "+TAB.H[c.y]+sc+" was "+vc.icc.toFixed(2)+" for animals"+(c.s!==""?" and "+vc.iccf.toFixed(2)+" for images":"")+". Values were averaged within images and then within animals"+(Y.layout==="within"?" and conditions, and compared with a paired t-test":", and the animal means were compared with Welch's t-test")+". The difference ("+g[1]+" − "+g[0]+") was "+num(un.diff)+" (95% CI "+num(un.lo)+" to "+num(un.hi)+"; t("+(Math.abs(un.df-Math.round(un.df))<1e-6?Math.round(un.df):un.df.toFixed(1))+") = "+un.t.toFixed(2)+", p = "+pv(un.p)+")."+(Y.perm?" The exact "+(Y.layout==="within"?"sign-flip":"permutation")+" test gave p = "+pv(Y.perm.p)+".":"")+(PR.row?" A two-sample test that treats rows as independent would have a predicted false-positive rate of "+pct(PR.row.fpr)+" in this design (90% uncertainty interval of this model-based rate "+pct(PR.row.lo)+"–"+pct(PR.row.hi)+"; hierscope).":"");
+ var upg=Y.layout==="within"?Y.diffs.length:Math.min.apply(null,g.map(function(q){return Y.cells.filter(function(x){return x.g===q}).length})),
+  tl=Y.layout==="within"?"paired t-test on animal means":"Welch t-test on animal means",scl=c.exposure!==""?" of count/exposure rates":tr==="log"?" of log(y)":tr==="log1p"?" of log(1 + count)":"",
+  head=REC&&F.unitPrimary(REC.kind,Y.layout==="within",upg,c.exposure!=="")?"Recommended unit-level analysis: "+tl+scl:"Analysis with the animal as the unit: "+tl+scl,
+  why=REC?"<p class='mut' style='margin:0'>The values look like "+KIND[REC.kind].what+(tr==="id"?"; they are analysed as measured.":"; they are analysed"+scl.replace(" of"," as")+".")+" Choose another scale on the left to override.</p>":"",
+  notes=REC?recNotes(REC.kind,Y,upg):[];
+ var rawKind=REC?REC.kind:inferKind(D.map(function(r){return num2(r[c.y])}),TAB.H[c.y]),scope=F.recommendationScope(rawKind,Y.layout==="within",upg,2,c.exposure!=="");
+ notes.unshift("Scope: "+scope.status+". "+scope.reasons.join("; "));
+ if(c.exposure!=="")notes.push("Rate estimand: count/exposure per row, averaged within images then equally across images per animal. Offset GLMM alternatives estimate conditional rate ratios. Exposure supplied: count comparisons are not primary.");
+ if(PR._mwNote)notes.push(PR._mwNote);
+ if(REC&&REC.whole)notes.unshift("The values are whole numbers but were treated as a measurement, not a count (column name or values of 1000 and more, e.g. a volume in voxels). If they are counts, choose log(1 + x) on the left.");
+ var CN={row:"t-test on rows",mw:"Mann-Whitney on rows",field:"t-test on subunit means",lmm:"LMM without unit x group",unit:Y.layout==="within"?"paired t-test on units":"t-test on units"},
+  calNote="Measured accuracy of these predictions when the shares are estimated: "+rw.map(function(x){var m=F.measuredAccuracy(CN[x[0]],upg,Y.layout,rawKind,c.exposure!=="");return m?x[1]+", "+m.replace("calibration study: ","").replace(/\bunits\b/g,"animals"):""}).filter(Boolean).join(". ")+" (hierscope calibration study).";
+ var result='<div class="panel result"><h2>'+esc(head)+'</h2><p class="big">p = '+pv(un.p)+'</p><p style="margin:0">Difference '+esc(g[1])+' − '+esc(g[0])+' = <b>'+num(un.diff)+'</b>'+scl+' (95% CI '+num(un.lo)+' to '+num(un.hi)+'), '+esc(cnt)+'.</p>'+why+(notes.length?'<ul>'+notes.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ul>':"")+'</div>';
+ $("dout").innerHTML=result+'<div class="panel"><h2>Design found</h2><p>'+Y.N+" rows, "+(c.s!==""?Y.nFields+" images, ":"")+esc(cnt)+". The groups vary <b>"+(Y.layout==="within"?"within":"between")+"</b> animals."+(drop?" "+drop+" rows without a usable value were left out.":"")+(Y.mixed?" Some animals have only one condition; the paired test leaves them out.":"")+'</p><div class="scroll"><table style="max-width:520px"><thead><tr><th>Source of variation</th><th class="n">SD</th><th class="n">Share</th></tr></thead><tbody>'+[["Between animals",vc.vu],["Condition effect between animals",vc.vug],["Between images",vc.vs],["Within images",vc.ve]].filter(function(x,i){return(i!==1||Y.layout==="within")&&(i!==2||c.s!=="")}).map(function(x){return"<tr><td>"+x[0]+"</td><td class='n'>"+num(Math.sqrt(x[1]))+"</td><td class='n'>"+pct(x[1]/vc.total)+'</td></tr>'}).join("")+'</tbody></table></div><p class="mut" style="margin-bottom:0">Estimated from '+Y.nUnits+" animals; with fewer than about 15, these shares are imprecise.</p></div>"+'<div class="panel"><h2>Tests</h2><div class="scroll">'+tab+'</div><p class="say" style="margin-top:14px">'+note+'</p><p class="mut" style="margin-bottom:0">'+(PR._exact?"The predicted error uses the estimated shares of variance and the actual numbers of images per animal and cells per image, as the hierscope Python package does (same values to rounding).":"The predicted error uses the estimated shares of variance and typical numbers of images and cells, as if the design were balanced; when the groups vary within animals and the numbers differ, the hierscope Python package, which uses the actual numbers, can give somewhat different values.")+' The 90% range carries the uncertainty of the shares, which are estimated from few animals (generalized pivotal quantities). '+calNote+(T.mw&&PR._estRank?" For the Mann–Whitney row the shares are estimated from rank-normal (van der Waerden) scores of all rows (animal share "+pct(PR._estRank.vu)+(c.s!==""?", image share "+pct(PR._estRank.vs):"")+"), so its prediction does not change under any increasing transformation of the values, as the test itself does not. The ranks take care of the shape of the distribution; the formula still assumes that cells of the same animal and image are correlated as they would be under a normal model.":"")+'</p></div><div class="panel"><h2>'+esc(TAB.H[c.y])+sc+'</h2>'+plot(Y)+'</div><div class="panel"><h2>Methods and results paragraph</h2><pre id="rep"></pre><div class="btns"><button class="btn" id="copy">Copy text</button><button class="btn" id="saverep">Save report</button></div></div>'+'<div class="panel"><h2>Run the same analysis in R or Python</h2><div class="seg" role="radiogroup" aria-label="Language"><label><input type="radio" name="lang" value="r" checked>R</label><label><input type="radio" name="lang" value="py">Python (hierscope)</label></div><pre id="code" style="margin-top:10px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace"></pre><div class="btns"><button class="btn" id="copycode">Copy code</button></div></div>';
+ LAST={sep:TAB.sep,rep:rep,c:c,tr:tr,Y:Y,H:TAB.H,name:TAB.name||"table.csv"};
+ var setcode=function(){$("code").textContent=code(document.querySelector('input[name=lang]:checked').value)};setcode();
+ [].forEach.call(document.querySelectorAll('input[name=lang]'),function(r){r.onchange=setcode});
+ $("copycode").onclick=function(){copyText($("code").textContent,this,$("code"))};
+ $("saverep").onclick=function(){save("hierscope_report.html",reportHTML(),"text/html")};
+ $("rep").textContent=rep;$("copy").onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(rep):Promise.reject()).then(function(){b.textContent="Copied"},function(){var s=getSelection();s.selectAllChildren($("rep"));b.textContent="Text selected, press Ctrl or Cmd + C"})};
+ var box=$("pl"),tip=box.querySelector(".tip");box.onpointermove=function(e){var t=e.target.getAttribute&&e.target.getAttribute("data-t");tip.hidden=!t;if(t){tip.textContent=t;var r=box.getBoundingClientRect();tip.style.left=Math.max(0,Math.min(e.clientX-r.left+12,r.width-tip.offsetWidth))+"px";tip.style.top=Math.max(0,e.clientY-r.top-36)+"px"}};box.onpointerleave=function(){tip.hidden=true};
+}
+/* ---- v3: code export, saving, drag and drop, hooks for the macOS app ---- */
+var LAST=null,NATIVE=!!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.hierscope);
+function rq(s){return"`"+String(s).replace(/`/g,"")+"`"}
+function pq(s){return JSON.stringify(String(s))}
+function code(lang){
+ if(!LAST)return"";var H=LAST.H,c=LAST.c,y=H[c.y],g=H[c.g],u=H[c.u],s=c.s===""?null:H[c.s],w=LAST.Y.layout==="within",tr=LAST.tr,f=LAST.name;
+ if(lang==="r"){
+  var miss="c("+MISSING.map(pq).join(", ")+")",lab=[u,g].concat(s?[s]:[]).map(pq).join(", "),o="# hierscope "+VERSION+": analysis with the animal or donor as the experimental unit\nlibrary(lmerTest)\nd <- read.csv("+pq(f)+(LAST.sep===","?"":", sep = "+pq(LAST.sep))+", check.names = FALSE, colClasses = \"character\", fileEncoding = \"UTF-8-BOM\")\nnames(d) <- trimws(names(d))\n";
+  o+="# rows without a label or without a usable value are left out, as in the browser application\nd[] <- lapply(d, function(x) { x <- trimws(x); x[x %in% "+miss+"] <- NA; x })\n";
+  o+="v <- suppressWarnings(as.numeric(d[["+pq(y)+"]]))"+(c.exposure!==""?" / as.numeric(d[["+pq(H[c.exposure])+"]])":"")+"\nd$y <- "+(tr==="id"?"v":tr==="log"?"log(ifelse(v > 0, v, NA))":"log1p(ifelse(v >= 0, v, NA))")+"\n";
+  o+="d <- d[is.finite(d$y) & complete.cases(d[c("+lab+")]), ]\nd[["+pq(g)+"]] <- factor(d[["+pq(g)+"]], levels = c("+LAST.Y.groups.map(pq).join(", ")+"))\n";
+  o+="# 1. average rows"+(s?" within images, then images":"")+" within animals\n";
+  if(s)o+="img <- aggregate(y ~ "+rq(u)+" + "+rq(g)+" + "+rq(s)+", data = d, FUN = mean)\nani <- aggregate(y ~ "+rq(u)+" + "+rq(g)+", data = img, FUN = mean)\n";else o+="ani <- aggregate(y ~ "+rq(u)+" + "+rq(g)+", data = d, FUN = mean)\n";
+  if(w)o+="w <- reshape(ani, idvar = "+pq(u)+", timevar = "+pq(g)+", direction = \"wide\")\nt.test(w[["+pq("y."+LAST.Y.groups[1])+"]], w[["+pq("y."+LAST.Y.groups[0])+"]], paired = TRUE)   # paired t-test on animal means\n";
+  else {
+   // Welch subtracts its second argument from its first. Keep the reference level first for lmer.
+   var byGroup="ani[["+pq(g)+"]]";
+   o+="t.test(ani$y["+byGroup+" == "+pq(LAST.Y.groups[1])+"], ani$y["+byGroup+" == "+pq(LAST.Y.groups[0])+"])  # Welch t-test on animal means, second group minus first\n";
+  }
+  o+="# 2. mixed model with the complete random-effect structure (Satterthwaite df)\n";
+  var re="(1 | "+rq(u)+")"+(w?" + (1 | "+rq(u)+":"+rq(g)+")":"")+(s?" + (1 | "+rq(u)+":"+(w?rq(g)+":":"")+rq(s)+")":"");
+  o+="m <- lmer(y ~ "+rq(g)+" + "+re+", data = d)\nsummary(m)\n";
+  return o}
+ var t=tr==="id"?"":tr==="log"?", transform=np.log":", transform=np.log1p",p="# hierscope "+VERSION+" (pip install hierscope; R is needed for fit())\nimport numpy as np\nimport pandas as pd\nfrom hierscope import Design, audit, predict_error_rates, icc_interval\nfrom hierscope.stats import unit_level_test, fit\n\ndf = pd.read_csv("+pq(f)+(LAST.sep===","?"":", sep="+pq(LAST.sep))+", dtype=str, keep_default_na=False)\ndf.columns = df.columns.str.strip()\n# labels that mean \"no value\", as in the browser application; rows without a label or a usable value are left out\ndf = df.apply(lambda x: x.str.strip()).replace(["+MISSING.map(pq).join(", ")+"], np.nan)\n";
+ [y].concat(c.exposure!==""?[H[c.exposure]]:[]).forEach(function(k){p+="df["+pq(k)+"] = pd.to_numeric(df["+pq(k)+"], errors=\"coerce\")\n"});
+ if(c.exposure!=="")p+="df["+pq(y)+"] = df["+pq(y)+"] / df["+pq(H[c.exposure])+"]  # row rates; unit means below\n";
+ if(tr!=="id")p+="df[\"y\"] = np."+(tr==="log"?"log":"log1p")+"(df["+pq(y)+"].where(df["+pq(y)+"] "+(tr==="log"?">":">=")+" 0))\n";
+ var yy=tr==="id"?pq(y):"\"y\"";
+ p+="d = Design(unit="+pq(u)+", group="+pq(g)+(s?", subunit="+pq(s):"")+")\n\nprint(audit(df, d, "+yy+"))                 # variance shares, design effect\nprint(predict_error_rates(df, d, "+yy+"))   # error rate of each analysis, 90% interval\nprint(icc_interval(df, d, "+yy+"))          # ICC with a 95% interval\nprint(unit_level_test(df, d, "+yy+"))       # "+(w?"paired":"Welch")+" t-test on animal means\nprint(fit(df, d, "+yy+"))                   # mixed model, complete random effects (R)\n";
+ return p}
+function copyText(t,b,el){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copied"},function(){var s=getSelection();s.selectAllChildren(el);b.textContent="Text selected, press Cmd or Ctrl + C"})}
+function save(name,content,type){
+ if(NATIVE){window.webkit.messageHandlers.hierscope.postMessage({type:"save",name:name,content:content});return}
+ var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type:type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+function reportHTML(){
+ var css=[].map.call(document.querySelectorAll("style"),function(s){return s.textContent}).join("\n"),body=$("dout").cloneNode(true);
+ [].forEach.call(body.querySelectorAll(".btns,.seg,.tip"),function(e){e.remove()});
+ var pre=body.querySelector("#code");if(pre)pre.textContent=$("code").textContent;
+ return"<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>hierscope report</title><style>"+css+"\nbody{padding:20px 0}</style></head><body><main class=\"wrap\"><h1>hierscope report</h1><p class=\"lead\">"+esc(LAST?LAST.name:"")+" · "+new Date().toISOString().slice(0,10)+" · hierscope "+VERSION+"</p><div class=\"stack\">"+body.innerHTML+"</div></main></body></html>"}
+/* drag and drop of a table anywhere on the page */
+function readFile(f){
+ if(!f)return;
+ var version=++readVersion;
+ attempted=false;clearResult();TAB=null;$("map").hidden=true;$("txt").value="";$("derr").textContent="";
+ if(f.size>50e6){$("derr").textContent="The file is larger than 50 MB.";return}
+ f.text().then(function(t){if(version===readVersion)openTable(t,f.name)},
+               function(){if(version===readVersion)$("derr").textContent="The file could not be read."})
+}
+function openTable(t,name){show($("t-data"));load(t);if(TAB)TAB.name=name||"table.csv";if(!$("map").hidden)run()}
+document.addEventListener("dragover",function(e){e.preventDefault();document.body.classList.add("drop")});
+document.addEventListener("dragleave",function(e){if(e.target===document.documentElement||!e.relatedTarget)document.body.classList.remove("drop")});
+document.addEventListener("drop",function(e){e.preventDefault();document.body.classList.remove("drop");var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];readFile(f)});
+/* hooks for the macOS app (and for scripting) */
+window.hierscope={version:VERSION,openTable:openTable,reportHTML:function(){return LAST?reportHTML():null},showTab:function(id){var t=$("t-"+id);if(t)show(t)},hasResult:function(){return!!LAST}};
+if(NATIVE)document.documentElement.classList.add("native");
+if($("ver"))$("ver").textContent=VERSION;
+df.addEventListener("submit",function(e){e.preventDefault();run()});df.addEventListener("change",function(e){if(/^(y|g|u|s|tr|exposure)$/.test(e.target.name)&&attempted)run()});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.tif binary
+*.bat text eol=crlf
+# stored byte for byte: the SHA-256 of the archived copy is fixed in benchmarks/gd2_calibration/SHA256SUMS.txt
+benchmarks/gd2_calibration/source_as_run/** -text
+src/hierscope/design.py -text

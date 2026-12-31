@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use hierscope, please cite the software and the accompanying article."
+type: software
+title: "hierscope: Analysis of nested microscopy data and prediction of type I error rates"
+abstract: "Open-source Python package, napari plugin and browser application that link image quantification to the choice of statistical test. The nested design (group, animal or donor, image, object) is declared once. hierscope measures 3D image stacks or reads measurement tables, recommends an analysis from the design and outcome type, predicts the false-positive rates of alternative analyses of the same experiment, and writes a report."
+version: 0.1.9
+license: GPL-3.0-or-later
+authors:
+  - family-names: Nguyen
+    given-names: Huu Dat
+    orcid: "https://orcid.org/0000-0003-2491-5566"
+    affiliation: "School of Biomedical Engineering, International University, VNU-HCM, Ho Chi Minh City, Vietnam; Vietnam National University Ho Chi Minh City, Vietnam"
+  - family-names: Ho
+    given-names: Thi Len
+    affiliation: "School of Biomedical Engineering, International University, VNU-HCM, Ho Chi Minh City, Vietnam; Vietnam National University Ho Chi Minh City, Vietnam"
+  - family-names: Kim
+    given-names: Young Eun
+    affiliation: "Department of Neurology, Hallym University Sacred Heart Hospital, Hallym University College of Medicine, Anyang, Republic of Korea"
+  - family-names: Nguyen
+    given-names: Thi-Hiep
+    affiliation: "School of Biomedical Engineering, International University, VNU-HCM, Ho Chi Minh City, Vietnam; Vietnam National University Ho Chi Minh City, Vietnam"
+repository-code: "https://github.com/datneuro/hierscope"
+keywords:
+  - microscopy
+  - image analysis
+  - nested design
+  - pseudoreplication
+  - false-positive rate
+  - mixed-effects models
+  - napari

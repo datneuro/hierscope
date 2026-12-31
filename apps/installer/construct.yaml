@@ -1,0 +1,47 @@
+# Stand-alone installer: Python + napari + hierscope + napari-hierscope in one file.
+# Build with ./build_macos.sh (see README.md). R is not included: mixed models in R stay optional.
+name: hierscope
+version: 0.1.9
+company: CTN Lab, International University, VNU-HCM
+channels:
+  - conda-forge
+specs:
+  # exact versions, the same in ../construct.yaml and windows/construct.yaml (see VERSIONS.md);
+  # change them together and rebuild both installers
+  - python 3.12.16
+  - napari 0.10.0
+  - pyside6 6.12.1
+  - numpy 2.5.5
+  - scipy 1.18.1
+  - pandas 3.1.2
+  - scikit-image 0.26.0
+  - tifffile 2026.11.26
+  - pyyaml 6.0.3
+  - pip
+installer_type: pkg
+# one folder per version (as napari does): the installer cannot install over an existing folder
+pkg_name: hierscope-0.1.9
+default_location_pkg: Library
+pkg_domains:
+  enable_anywhere: false
+  enable_currentUserHome: true
+  enable_localSystem: false
+initialize_conda: false
+register_python: false
+keep_pkgs: false
+license_file: ../../LICENSE
+welcome_text: |
+  hierscope quantifies confocal stacks in napari and compares groups with the animal or donor as the experimental unit.
+
+  This installs Python, napari and hierscope in a folder of its own in your Library folder (one per version) and adds "hierscope" to Applications in your home folder. Nothing else on the computer is changed. Mixed models in R are optional and use an R installation if one is found.
+
+  hierscope is built on Python, napari and Qt and other open-source components, each under its own licence; their licence files and source addresses are installed in the folder THIRD_PARTY_LICENSES.
+conclusion_text: |
+  Open "hierscope" from the Applications folder in your home folder (Finder ▸ Go ▸ Home ▸ Applications).
+extra_files:
+  - wheels/hierscope-0.1.9-py3-none-any.whl: hierscope_wheels/hierscope-0.1.9-py3-none-any.whl
+  - wheels/napari_hierscope-0.1.9-py3-none-any.whl: hierscope_wheels/napari_hierscope-0.1.9-py3-none-any.whl
+  - ../macos/Resources/AppIcon.icns: hierscope_wheels/AppIcon.icns
+  - collect_licenses.py: hierscope_wheels/collect_licenses.py
+post_install: post_install.sh
+post_install_desc: Install hierscope and create the hierscope app

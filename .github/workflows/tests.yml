@@ -1,0 +1,42 @@
+# Tests on one operating system; called by linux.yml, macos.yml and windows.yml, so that each has its own badge.
+name: tests
+
+on:
+  workflow_call:
+    inputs:
+      os:
+        required: true
+        type: string
+
+jobs:
+  python:
+    name: Python ${{ matrix.python }} on ${{ inputs.os }}
+    runs-on: ${{ inputs.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e ".[dev,plot]"
+      - run: python -m pytest -q   # R and brms tests are skipped when R is absent
+
+  r-bridge:
+    name: R bridge (lme4, lmerTest, glmmTMB) on ${{ inputs.os }}
+    if: inputs.os != 'windows-latest'
+    runs-on: ${{ inputs.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - name: R packages
+        run: Rscript -e 'install.packages(c("jsonlite", "lme4", "lmerTest", "glmmTMB"))'
+      - run: python -m pip install -e ".[dev,plot]"
+      - run: python -m pytest -q tests/test_stats.py tests/test_check_r.py tests/test_regressions.py

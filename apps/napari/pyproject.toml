@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "napari-hierscope"
+version = "0.1.9"
+description = "napari plugin for hierscope: quantify confocal stacks and compare groups with the animal as the experimental unit"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "Huu Dat Nguyen" }, { name = "Thi Len Ho" }]
+classifiers = [
+    "Framework :: napari",
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = ["hierscope>=0.1.9", "napari>=0.5", "qtpy", "numpy", "pandas", "pyyaml"]
+
+[project.optional-dependencies]
+qt = ["napari[all]"]   # napari with its recommended Qt 6 binding
+testing = ["pytest"]
+
+[project.scripts]
+hierscope-napari = "napari_hierscope._launch:main"
+
+[project.entry-points."napari.manifest"]
+napari-hierscope = "napari_hierscope:napari.yaml"
+
+[project.urls]
+Homepage = "https://hierscope.nguyenhuudat.com"
+Repository = "https://github.com/datneuro/hierscope"
+"User guide" = "https://hierscope.nguyenhuudat.com/guide.html"
+Issues = "https://github.com/datneuro/hierscope/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+napari_hierscope = ["napari.yaml", "resources/*.png", "resources/*.html"]

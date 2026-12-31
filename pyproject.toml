@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hierscope"
+version = "0.1.9"
+description = "Analysis of nested microscopy data and prediction of type I error rates"
+readme = "docs/README_pypi.md"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "Huu Dat Nguyen" }, { name = "Thi Len Ho" }]
+keywords = ["microscopy", "confocal", "colocalization", "spatial statistics", "pseudoreplication", "mixed models"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Topic :: Scientific/Engineering :: Image Processing",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "scikit-image>=0.21",
+    "tifffile>=2023.1",
+    "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+lif = []  # kept for compatibility: LIF is read by hierscope.lif (numpy only)
+czi = ["pylibCZIrw>=4"]
+cellpose = ["cellpose>=3"]
+plot = ["matplotlib>=3.7"]
+dev = ["pytest>=7", "matplotlib>=3.7"]
+all = ["pylibCZIrw>=4", "matplotlib>=3.7"]
+
+[project.urls]
+Homepage = "https://hierscope.nguyenhuudat.com"
+Repository = "https://github.com/datneuro/hierscope"
+Changelog = "https://github.com/datneuro/hierscope/blob/main/CHANGELOG.md"
+Issues = "https://github.com/datneuro/hierscope/issues"
+
+[project.scripts]
+hierscope = "hierscope.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"hierscope.stats" = ["R/*.R"]
+"hierscope" = ["assets/*.svg"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

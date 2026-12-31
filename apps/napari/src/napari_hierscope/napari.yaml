@@ -1,0 +1,29 @@
+name: napari-hierscope
+display_name: hierscope
+contributions:
+  commands:
+    - id: napari-hierscope.get_reader
+      python_name: napari_hierscope._reader:get_reader
+      title: Open confocal stacks with hierscope
+    - id: napari-hierscope.quantify_widget
+      python_name: napari_hierscope._widget:QuantifyWidget
+      title: Quantify images
+    - id: napari-hierscope.statistics_widget
+      python_name: napari_hierscope._widget:StatisticsWidget
+      title: Statistics with the animal as unit
+    - id: napari-hierscope.sample
+      python_name: napari_hierscope._reader:sample_data
+      title: Synthetic three-channel stack
+  readers:
+    - command: napari-hierscope.get_reader
+      filename_patterns: ["*.tif", "*.tiff", "*.ome.tif", "*.ome.tiff", "*.btf", "*.lsm", "*.lif", "*.czi"]
+      accepts_directories: false
+  widgets:
+    - command: napari-hierscope.quantify_widget
+      display_name: Quantify images
+    - command: napari-hierscope.statistics_widget
+      display_name: Statistics
+  sample_data:
+    - command: napari-hierscope.sample
+      key: synthetic
+      display_name: Synthetic stack (nuclei and two markers)

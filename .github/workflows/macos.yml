@@ -1,0 +1,9 @@
+name: macOS
+
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+    with:
+      os: macos-latest

@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+results/
+# raw images and private data never go into the repository
+*.lif
+*.czi
+data/
+*.nd2
+*.oir
+*.oib
+desktop.ini
+.ipynb_checkpoints/
+# outputs of the example scripts
+/example_*.png
+/examples/example_*.png
+.DS_Store
+*.pdf
